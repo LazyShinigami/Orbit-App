@@ -2,8 +2,8 @@
   "versionCode": 2,
   "versionName": "1.0.1",
   "apkUrl": "https://github.com/LazyShinigami/Orbit-App/releases/download/v1.0.1/orbit-vault-1.0.1.apk",
-  "sha256": "f161b0f948b39a06a90bca1a98941a22b155523780650f5436806cd7581fdd40",
+  "sha256": "28fe07af570549b7b7ea56b3f5072dae414d2d304280206d755b95eb62caed4d",
   "releaseNotes": "Short service names across the app and widgets, plus system alarm sounds for completed timers.",
-  "publishedAt": "2026-12-15T08:32:34Z",
+  "publishedAt": "2026-12-15T09:00:14Z",
   "mandatory": false
 }

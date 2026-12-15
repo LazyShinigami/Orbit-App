@@ -59,7 +59,13 @@ $manifest = [ordered]@{
     mandatory     = [bool]$Mandatory
 }
 $manifestPath = Join-Path $root "updates\manifest.json"
-$manifest | ConvertTo-Json | Set-Content -Path $manifestPath -Encoding UTF8
+$manifestJson = $manifest | ConvertTo-Json
+# Dart decodes the manifest as plain UTF-8, so never write a BOM.
+[System.IO.File]::WriteAllText(
+    $manifestPath,
+    $manifestJson,
+    (New-Object System.Text.UTF8Encoding($false))
+)
 
 Write-Host ""
 Write-Host "Prepared updates/manifest.json:"

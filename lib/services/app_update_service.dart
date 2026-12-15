@@ -209,7 +209,9 @@ class AppUpdateService {
         );
       }
       final body = await utf8.decodeStream(response);
-      final decoded = jsonDecode(body);
+      // Some manifest writers emit a UTF-8 BOM; JSON parsing must not see it.
+      final sanitised = body.startsWith('\uFEFF') ? body.substring(1) : body;
+      final decoded = jsonDecode(sanitised);
       return UpdateManifest.tryParse(decoded);
     } finally {
       client.close(force: true);
