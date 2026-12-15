@@ -4,6 +4,24 @@ Newest first. Only changes actually applied to the working tree are listed.
 
 ## Unreleased — application-wide refactor
 
+### Checkpoint 11 — live repository channel + Drive onboarding
+
+- Wired the default update channel to the repository manifest:
+  `updates/manifest.json` at the `LazyShinigami/Orbit-App` `main` branch.
+  `--dart-define=ORBIT_UPDATE_MANIFEST_URL` still overrides it.
+- Added `updates/manifest.json` for the current `1.0.0+1` build and
+  `tool/prepare_release.ps1` to bump the version, build, hash and rewrite the
+  manifest without publishing.
+- Added `BackupOnboardingService` and `backup_onboarding_dialogs.dart`:
+  - new accounts are offered a one-time Drive setup that creates
+    `Orbit App Backup/backup_v0` and the service folders through
+    `BackupCoordinator`;
+  - returning accounts are checked for existing versioned backups before any
+    upload;
+  - the prompt is recorded per account/device and never overwrites or deletes a
+    version.
+- Added 5 onboarding tests and a default-channel assertion (45 tests total).
+
 ### Checkpoint 10 — documentation close-out
 
 - Added `updates/README.md` and `updates/manifest.example.json` describing the

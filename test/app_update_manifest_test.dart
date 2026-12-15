@@ -42,6 +42,13 @@ void main() {
     expect(manifest, isNull);
   });
 
+  test('the default update channel targets the Orbit repository', () {
+    expect(
+      AppUpdateService.manifestUrl,
+      'https://raw.githubusercontent.com/LazyShinigami/Orbit-App/main/updates/manifest.json',
+    );
+  });
+
   test('UpdateManifest rejects a missing version code', () {
     final manifest = UpdateManifest.tryParse({
       'versionName': '1.4.2',

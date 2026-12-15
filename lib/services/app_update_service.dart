@@ -116,10 +116,15 @@ class AppUpdateService {
   AppUpdateService({MethodChannel? channel})
     : _channel = channel ?? const MethodChannel('com.orbitvault.app/updates');
 
-  /// Set at build time, e.g.
-  /// `flutter build apk --dart-define=ORBIT_UPDATE_MANIFEST_URL=https://.../manifest.json`
+  /// The production channel is the manifest committed to the Orbit repository.
+  /// A build can still override it with
+  /// `flutter build apk --dart-define=ORBIT_UPDATE_MANIFEST_URL=https://...`.
+  static const defaultManifestUrl =
+      'https://raw.githubusercontent.com/LazyShinigami/Orbit-App/main/updates/manifest.json';
+
   static const manifestUrl = String.fromEnvironment(
     'ORBIT_UPDATE_MANIFEST_URL',
+    defaultValue: defaultManifestUrl,
   );
 
   static const packageName = 'com.orbitvault.app';

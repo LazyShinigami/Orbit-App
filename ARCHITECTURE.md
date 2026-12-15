@@ -90,10 +90,27 @@ Firestore path constants live in
   merge rules are service-specific. They are read-only restore paths and never
   create a competing backup writer.
 
+### 3.4 First-run and returning-account behaviour
+
+- `BackupOnboardingService` decides whether the signed-in account is new
+  (Firebase `creationTime` and first `lastSignInTime` fall inside a short
+  window) or returning.
+- New accounts are invited once to connect Drive. Accepting runs the existing
+  coordinator with `mergeLatest: false`, which creates
+  `Orbit App Backup / backup_v0 / <service folders>` through the native Drive
+  bridge.
+- Returning accounts are inspected for existing `backup_vN` folders before any
+  upload. If Drive is not connected, the prompt only offers to connect and
+  check; the check uploads nothing.
+- The seen marker is stored in per-user `SharedPreferences`. Onboarding never
+  merges, overwrites or deletes a version.
+
 ## 4. Update architecture
 
 - `AppUpdateService` (Dart):
-  - Manifest URL from `--dart-define=ORBIT_UPDATE_MANIFEST_URL`.
+  - Default manifest URL:
+    `https://raw.githubusercontent.com/LazyShinigami/Orbit-App/main/updates/manifest.json`.
+  - `--dart-define=ORBIT_UPDATE_MANIFEST_URL` overrides the channel.
   - Validates `versionCode`, `versionName`, `apkUrl`, `sha256`.
   - Compares against the installed version obtained from the native channel.
   - Downloads to cache, verifies SHA-256, then asks the native bridge to install.
@@ -103,6 +120,8 @@ Firestore path constants live in
     `PackageManager.getPackageArchiveInfo`, then starts the standard
     `ACTION_VIEW` installer through a `FileProvider` URI.
 - The user always sees and confirms the Android install prompt.
+- `tool/prepare_release.ps1` bumps `pubspec.yaml`, builds, hashes and rewrites
+  `updates/manifest.json`; it never publishes a release.
 
 ## 5. Background strategy (audit)
 
@@ -137,7 +156,10 @@ Firestore path constants live in
 
 ## 8. Release/update artefacts
 
+- `updates/manifest.json` — live channel committed to `main`.
 - `updates/manifest.example.json` — schema example.
 - `updates/README.md` — release and verification procedure.
-- Build-time manifest URL: `--dart-define=ORBIT_UPDATE_MANIFEST_URL=...`.
+- `tool/prepare_release.ps1` — bump, build, hash and manifest rewrite; does not
+  publish.
+- Build-time override: `--dart-define=ORBIT_UPDATE_MANIFEST_URL=...`.
 - There is no background update polling and no silent installation capability.

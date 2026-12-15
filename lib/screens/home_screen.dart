@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -10,6 +11,8 @@ import '../core/navigation/service_routes.dart';
 import '../data/firestore_planner_repository.dart';
 import '../data/firestore_pulse_repository.dart';
 import '../data/firestore_vault_repository.dart';
+import '../services/backup_onboarding_service.dart';
+import '../services/google_drive_service.dart';
 import '../services/period_notification_service.dart';
 import '../services/day_planner_widget_service.dart';
 import '../services/planner_widget_sync_service.dart';
@@ -19,6 +22,7 @@ import '../services/pulse_widget_sync_service.dart';
 import '../services/orbit_widget_bridge.dart';
 import '../services/orbit_widget_sync_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/backup_onboarding_dialogs.dart';
 import '../widgets/orbit_vault_icon.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -95,6 +99,80 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _handleOrbitWidgetEvent,
     );
     unawaited(OrbitWidgetSyncService.syncAll(user: user));
+    unawaited(_maybeOfferBackupOnboarding());
+  }
+
+  /// New accounts are invited to create their versioned Drive backup tree.
+  /// Returning accounts are checked for an existing backup before anything is
+  /// uploaded. The invitation is recorded once per account and device.
+  Future<void> _maybeOfferBackupOnboarding() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    final user = context.read<AuthUserProvider>().user;
+    final onboarding = BackupOnboardingService(user: user);
+    BackupOnboardingSnapshot snapshot;
+    try {
+      snapshot = await onboarding.inspect();
+    } catch (_) {
+      // Onboarding is best effort; Settings → Backup & Storage stays available.
+      return;
+    }
+    if (!mounted || snapshot.kind == BackupOnboardingKind.none) return;
+
+    try {
+      switch (snapshot.kind) {
+        case BackupOnboardingKind.newAccount:
+          if (await showNewAccountBackupPrompt(context)) {
+            if (!mounted) return;
+            await showDriveSetupDialog(
+              context,
+              user: user,
+              drive: onboarding.drive,
+            );
+          }
+        case BackupOnboardingKind.returningNeedsConnection:
+          if (await showConnectToCheckBackupPrompt(context)) {
+            if (!mounted) return;
+            await _connectAndCheckBackup(onboarding);
+          }
+        case BackupOnboardingKind.returningWithBackup:
+          final open = await showBackupFoundPrompt(context, snapshot.versions);
+          if (open && mounted) await _openSettings();
+        case BackupOnboardingKind.returningWithoutBackup:
+        case BackupOnboardingKind.checkFailed:
+        case BackupOnboardingKind.none:
+          break;
+      }
+    } finally {
+      await onboarding.markSeen();
+    }
+  }
+
+  Future<void> _connectAndCheckBackup(
+    BackupOnboardingService onboarding,
+  ) async {
+    try {
+      await onboarding.drive.connect();
+      final versions = await onboarding.drive.inspectVersions();
+      if (!mounted) return;
+      if (versions.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Google Drive is connected. No existing Orbit backup was found.',
+            ),
+          ),
+        );
+        return;
+      }
+      final open = await showBackupFoundPrompt(context, versions);
+      if (open && mounted) await _openSettings();
+    } on GoogleDriveException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error.message)));
+      }
+    }
   }
 
   void _handleOrbitWidgetEvent(OrbitWidgetEvent event) {

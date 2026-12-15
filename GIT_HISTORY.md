@@ -2,10 +2,12 @@
 
 ## State
 
-- The working directory is **not** a Git repository yet.
-- No commits, tags, remotes or pushes have been made.
-- Commit/push is intentionally blocked until the user provides a repository URL
-  and explicitly asks for it.
+- The working directory is a Git repository tracking
+  <https://github.com/LazyShinigami/Orbit-App> (`origin/main`).
+- The repository was provided by the user and the local tree already tracked
+  `origin/main` before this pass.
+- Commits and pushes are now allowed for this refactor. No release, tag or APK
+  asset has been published.
 
 ## Intended repository shape
 
@@ -41,7 +43,8 @@ Never commit:
 2. `refactor(backup): add central backup coordinator and settings surface`
 3. `feat(updates): add verified release manifest and installer flow`
 4. `refactor(home): adaptive service grid and shared routes`
-5. `docs: background strategy and refactor close-out`
+5. `feat(backup): add first-run Drive setup and returning-account check`
+6. `docs: background strategy and refactor close-out`
 
 ## Pre-commit checklist
 

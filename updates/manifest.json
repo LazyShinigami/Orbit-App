@@ -1,0 +1,9 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://github.com/LazyShinigami/Orbit-App/releases/download/v1.0.0/orbit-vault-1.0.0.apk",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "releaseNotes": "Initial Orbit Vault release.",
+  "publishedAt": "2026-12-15T00:00:00Z",
+  "mandatory": false
+}
