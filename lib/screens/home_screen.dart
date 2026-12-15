@@ -118,6 +118,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
     if (!mounted || snapshot.kind == BackupOnboardingKind.none) return;
 
+    var markSeen = true;
     try {
       switch (snapshot.kind) {
         case BackupOnboardingKind.newAccount:
@@ -138,12 +139,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           final open = await showBackupFoundPrompt(context, snapshot.versions);
           if (open && mounted) await _openSettings();
         case BackupOnboardingKind.returningWithoutBackup:
-        case BackupOnboardingKind.checkFailed:
         case BackupOnboardingKind.none:
           break;
+        case BackupOnboardingKind.checkFailed:
+          // A transient lookup failure must not suppress the check forever.
+          markSeen = false;
       }
     } finally {
-      await onboarding.markSeen();
+      if (markSeen) await onboarding.markSeen();
     }
   }
 
