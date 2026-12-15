@@ -18,8 +18,8 @@ A build can override it without code changes:
 flutter build apk --release --dart-define=ORBIT_UPDATE_MANIFEST_URL=https://example.com/updates/manifest.json
 ```
 
-The committed `manifest.json` describes the published `1.0.1` build (`versionCode 2`).
-Its `sha256` is the real checksum of `orbit-vault-1.0.1.apk`; the app only
+The committed `manifest.json` describes the published `1.0.2` build (`versionCode 3`).
+Its `sha256` is the real checksum of `orbit-vault-1.0.2.apk`; the app only
 downloads an APK when the manifest `versionCode` is greater than the installed
 build.
 
@@ -49,7 +49,7 @@ The helper does steps 1–3 and 5 without publishing:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tool/prepare_release.ps1 `
-  -Version 1.0.1 -Build 2 -ReleaseNotes "Bug fixes and faster widget sync."
+  -Version 1.0.2 -Build 3 -ReleaseNotes "Timer alert fix and reliable Snaps photo import."
 ```
 
 ## Verification performed by Orbit

@@ -302,7 +302,9 @@ object OrbitTimerNotifications {
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
-            .setGroup(GROUP_KEY)
+            // Never join the ongoing-timers group. Cancelling a group summary
+            // also cancels its children, and the summary is removed as soon as
+            // the last timer completes — which silenced this alert instantly.
             .setContentIntent(openPending(context, session))
             .addAction(
                 0,

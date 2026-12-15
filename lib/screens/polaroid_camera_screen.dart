@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/native_camera_service.dart';
 import '../services/polaroid_camera_service.dart';
@@ -27,6 +28,12 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
     'com.orbitvault.app/camera-permission',
   );
 
+  /// Remembers that the external camera is open so the newest shot can still be
+  /// imported if Android kills and recreates the app while the camera is in the
+  /// foreground.
+  static const _pendingCaptureKey = 'orbit_snaps_pending_capture_at_v1';
+  static const _pendingCaptureMaxAge = Duration(minutes: 30);
+
   final PolaroidCameraService _polaroid = const PolaroidCameraService();
   final NativeCameraService _nativeCamera = const NativeCameraService();
   final ImagePicker _picker = ImagePicker();
@@ -36,6 +43,7 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
   bool _waitingForSettings = false;
   bool _cameraExpectingReturn = false;
   bool _cameraReturned = false;
+  bool _loadingCapture = false;
   DateTime? _cameraLaunchTime;
   String _busyLabel = 'Opening your camera…';
   Uint8List? _lastPolaroid;
@@ -46,7 +54,7 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(_recoverLostPhoto());
+      if (mounted) unawaited(_restorePendingCapture());
     });
   }
 
@@ -74,6 +82,55 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
         _cameraReturned = true;
       });
       unawaited(_loadRecentCapture());
+    }
+  }
+
+  /// When the app is recreated after being killed behind the camera, resume the
+  /// pending capture instead of silently losing the shot the user just took.
+  Future<void> _restorePendingCapture() async {
+    await _recoverLostPhoto();
+    if (!mounted) return;
+
+    final millis = await _readPendingCapture();
+    if (!mounted || millis == null) return;
+    final launchedAt = DateTime.fromMillisecondsSinceEpoch(millis);
+    if (DateTime.now().difference(launchedAt) > _pendingCaptureMaxAge) {
+      await _clearPendingCapture();
+      return;
+    }
+
+    setState(() {
+      _cameraLaunchTime = launchedAt;
+      _cameraReturned = true;
+      _cameraExpectingReturn = false;
+    });
+    await _loadRecentCapture();
+  }
+
+  Future<int?> _readPendingCapture() async {
+    try {
+      return await SharedPreferencesAsync().getInt(_pendingCaptureKey);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _savePendingCapture(DateTime launchedAt) async {
+    try {
+      await SharedPreferencesAsync().setInt(
+        _pendingCaptureKey,
+        launchedAt.millisecondsSinceEpoch,
+      );
+    } catch (_) {
+      // The in-memory timestamp still covers the normal return path.
+    }
+  }
+
+  Future<void> _clearPendingCapture() async {
+    try {
+      await SharedPreferencesAsync().remove(_pendingCaptureKey);
+    } catch (_) {
+      // Nothing else to do; stale entries expire after thirty minutes.
     }
   }
 
@@ -115,19 +172,23 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
   /// The launch time is kept so the newest photo can be found and opened
   /// automatically when the user returns.
   Future<void> _launchAndroidCamera() async {
+    final launchedAt = DateTime.now();
+    await _savePendingCapture(launchedAt);
+    if (!mounted) return;
     setState(() {
       _busy = true;
       _busyLabel = 'Opening your camera…';
       _error = null;
       _cameraExpectingReturn = true;
       _cameraReturned = false;
-      _cameraLaunchTime = DateTime.now();
+      _cameraLaunchTime = launchedAt;
     });
 
     try {
       final result = await _nativeCamera.openStillImageCamera();
       if (!mounted) return;
       if (!result.launched) {
+        await _clearPendingCapture();
         if (result.reason == 'bridge_unavailable') {
           // The Dart code can be hot-reloaded, but native Kotlin cannot. When
           // the installed build predates the camera bridge, fall back to the
@@ -136,6 +197,7 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
           setState(() {
             _cameraExpectingReturn = false;
             _busy = false;
+            _cameraLaunchTime = null;
           });
           _showMessage(
             'This installed build is missing the native camera bridge. '
@@ -147,13 +209,16 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
         }
         setState(() {
           _cameraExpectingReturn = false;
+          _cameraLaunchTime = null;
           _error = _nativeCameraMessage(result);
         });
       }
     } catch (_) {
+      await _clearPendingCapture();
       if (!mounted) return;
       setState(() {
         _cameraExpectingReturn = false;
+        _cameraLaunchTime = null;
         _error = 'The camera app could not be opened. Please try again.';
       });
     } finally {
@@ -162,13 +227,20 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
   }
 
   /// After the camera closes, find the newest photo it saved and open it in the
-  /// editor. The camera app may need a moment to publish the file, so this
-  /// retries briefly before falling back to a manual gallery pick.
+  /// editor. Camera apps can keep processing a shot (HDR, night mode) after the
+  /// shutter tap, so this keeps checking for several seconds before offering a
+  /// manual retry.
   Future<void> _loadRecentCapture() async {
     final since = _cameraLaunchTime;
-    if (since == null || !mounted) return;
+    if (since == null ||
+        !mounted ||
+        _loadingCapture ||
+        _cameraExpectingReturn) {
+      return;
+    }
 
     setState(() {
+      _loadingCapture = true;
       _busy = true;
       _busyLabel = 'Loading your photo…';
       _error = null;
@@ -176,9 +248,9 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
 
     var askedForPermission = false;
     try {
-      NativeCameraPhoto? photo;
-      for (var attempt = 0; attempt < 5; attempt++) {
-        photo = await _nativeCamera.latestCameraPhoto(since: since);
+      Uint8List? captured;
+      for (var attempt = 0; attempt <= _captureRetryDelays.length; attempt++) {
+        var photo = await _nativeCamera.latestCameraPhoto(since: since);
         if (!mounted) return;
 
         if (photo.status == NativeCameraPhotoStatus.permissionRequired) {
@@ -197,7 +269,10 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
           if (!mounted) return;
         }
 
-        if (photo.hasBytes) break;
+        if (photo.hasBytes) {
+          captured = photo.bytes;
+          break;
+        }
 
         if (photo.status == NativeCameraPhotoStatus.error) {
           _showMessage(
@@ -207,18 +282,34 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
           return;
         }
 
-        // The camera app may still be writing the file, so check again shortly.
-        await Future<void>.delayed(const Duration(milliseconds: 450));
+        if (attempt < _captureRetryDelays.length) {
+          setState(() {
+            _busyLabel = attempt < 4
+                ? 'Loading your photo…'
+                : 'Waiting for your camera to save the shot…';
+          });
+          await Future<void>.delayed(
+            Duration(milliseconds: _captureRetryDelays[attempt]),
+          );
+        }
       }
 
       if (!mounted) return;
-      if (photo != null && photo.hasBytes) {
-        setState(() => _cameraReturned = false);
-        await _openEditor(photo.bytes!);
+      if (captured != null && captured.isNotEmpty) {
+        await _clearPendingCapture();
+        if (!mounted) return;
+        setState(() {
+          _cameraReturned = false;
+          _cameraLaunchTime = null;
+        });
+        await _openEditor(captured);
         return;
       }
 
-      _showMessage('No new photo was found. Choose the shot from the gallery.');
+      _showMessage(
+        'No new photo was found yet. It may still be saving — tap LOAD NEWEST '
+        'SHOT to try again, or choose it from the gallery.',
+      );
     } catch (_) {
       if (mounted) {
         _showMessage(
@@ -226,14 +317,33 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
         );
       }
     } finally {
-      if (mounted && (_busy || _cameraReturned)) {
+      await _clearPendingCapture();
+      if (mounted) {
         setState(() {
+          _loadingCapture = false;
           _busy = false;
           _cameraReturned = false;
         });
       }
     }
   }
+
+  static const _captureRetryDelays = <int>[
+    400,
+    400,
+    600,
+    600,
+    800,
+    800,
+    1000,
+    1000,
+    1200,
+    1200,
+    1500,
+    1500,
+    2000,
+    2000,
+  ];
 
   Future<void> _openPickerCamera() async {
     if (_busy) return;
@@ -283,10 +393,12 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
   /// Separately choose a photo that the native camera already saved.
   Future<void> _pickFromGallery() async {
     if (_busy || _cameraExpectingReturn) return;
+    await _clearPendingCapture();
     setState(() {
       _busy = true;
       _busyLabel = 'Opening your gallery…';
       _cameraReturned = false;
+      _cameraLaunchTime = null;
     });
 
     Uint8List? bytes;
@@ -447,6 +559,10 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
                 _openButton(),
                 const SizedBox(height: 10),
                 _galleryButton(),
+                if (_cameraLaunchTime != null) ...[
+                  const SizedBox(height: 10),
+                  _retryCaptureButton(),
+                ],
                 const SizedBox(height: 10),
                 Text(
                   _cameraReturned
@@ -633,6 +749,32 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
             side: const BorderSide(color: AppTheme.line),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _retryCaptureButton() {
+    return SizedBox(
+      height: 50,
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: _busy ? null : _loadRecentCapture,
+        icon: const Icon(Icons.refresh_rounded, size: 19),
+        label: const Text(
+          'LOAD NEWEST SHOT',
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1,
+          ),
+        ),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppTheme.ink,
+          side: const BorderSide(color: AppTheme.line),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
       ),

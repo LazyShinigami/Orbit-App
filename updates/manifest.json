@@ -1,9 +1,9 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apkUrl": "https://github.com/LazyShinigami/Orbit-App/releases/download/v1.0.1/orbit-vault-1.0.1.apk",
-  "sha256": "28fe07af570549b7b7ea56b3f5072dae414d2d304280206d755b95eb62caed4d",
-  "releaseNotes": "Short service names across the app and widgets, plus system alarm sounds for completed timers.",
-  "publishedAt": "2026-12-15T09:00:14Z",
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "apkUrl": "https://github.com/LazyShinigami/Orbit-App/releases/download/v1.0.2/orbit-vault-1.0.2.apk",
+  "sha256": "b66c89a5e0a1ed506e5812d4002f9f0f008fea54164fe75f77cc5ca7b8f798a4",
+  "releaseNotes": "Timer completion alerts ring reliably, and Snaps waits for your camera to finish saving before loading the new shot.",
+  "publishedAt": "2026-12-15T11:58:45Z",
   "mandatory": false
 }

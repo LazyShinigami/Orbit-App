@@ -2589,6 +2589,9 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     /**
      * Finds the newest gallery image added since the camera was opened and
      * returns its bytes so the Polaroid editor can open it automatically.
+     *
+     * Runs off the main thread: reading a full-resolution camera photo from
+     * MediaStore can take long enough to jank or ANR the UI otherwise.
      */
     private fun latestCameraPhoto(sinceMillis: Long, result: MethodChannel.Result) {
         if (!hasReadMediaPermission()) {
@@ -2596,48 +2599,57 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
             return
         }
 
-        try {
-            val collection =
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
-                } else {
-                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+        Thread {
+            val response = runCatching { queryLatestCameraPhoto(sinceMillis) }
+                .getOrElse { error ->
+                    mapOf(
+                        "status" to "error",
+                        "message" to
+                            (error.message ?: "The newest photo could not be read."),
+                    )
                 }
-            val projection = arrayOf(MediaStore.Images.Media._ID)
-            val sinceSeconds = (sinceMillis / 1000L) - 3L
-            val selection = "${MediaStore.Images.Media.DATE_ADDED} >= ?"
-            val selectionArgs = arrayOf(sinceSeconds.toString())
-            val sortOrder = "${MediaStore.Images.Media.DATE_ADDED} DESC"
+            runOnUiThread { result.success(response) }
+        }.start()
+    }
 
-            contentResolver.query(
-                collection,
-                projection,
-                selection,
-                selectionArgs,
-                sortOrder,
-            )?.use { cursor ->
-                if (!cursor.moveToFirst()) {
-                    result.success(mapOf("status" to "none"))
-                    return
-                }
-                val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
-                val contentUri =
-                    ContentUris.withAppendedId(collection, cursor.getLong(idColumn))
-                val bytes = contentResolver.openInputStream(contentUri)?.use { it.readBytes() }
-                if (bytes == null || bytes.isEmpty()) {
-                    result.success(mapOf("status" to "empty"))
-                } else {
-                    result.success(mapOf("status" to "ok", "data" to bytes))
-                }
-            } ?: result.success(mapOf("status" to "none"))
-        } catch (error: Exception) {
-            result.success(
-                mapOf(
-                    "status" to "error",
-                    "message" to (error.message ?: "The newest photo could not be read."),
-                ),
-            )
+    private fun queryLatestCameraPhoto(sinceMillis: Long): Map<String, Any> {
+        val collection =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+            } else {
+                MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+            }
+        val projection = arrayOf(MediaStore.Images.Media._ID)
+        // Camera apps publish the MediaStore row a moment after the shutter
+        // tap, and DATE_ADDED only has second precision, so allow a small
+        // overlap instead of missing a shot taken right at launch.
+        val sinceSeconds = (sinceMillis / 1000L) - 10L
+        val selection = "${MediaStore.Images.Media.DATE_ADDED} >= ?"
+        val selectionArgs = arrayOf(sinceSeconds.toString())
+        val sortOrder =
+            "${MediaStore.Images.Media.DATE_ADDED} DESC, ${MediaStore.Images.Media._ID} DESC"
+
+        contentResolver.query(
+            collection,
+            projection,
+            selection,
+            selectionArgs,
+            sortOrder,
+        )?.use { cursor ->
+            if (!cursor.moveToFirst()) {
+                return mapOf("status" to "none")
+            }
+            val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
+            val contentUri =
+                ContentUris.withAppendedId(collection, cursor.getLong(idColumn))
+            val bytes = contentResolver.openInputStream(contentUri)?.use { it.readBytes() }
+            return if (bytes == null || bytes.isEmpty()) {
+                mapOf("status" to "empty")
+            } else {
+                mapOf("status" to "ok", "data" to bytes)
+            }
         }
+        return mapOf("status" to "none")
     }
 
     private fun openApplicationSettings(result: MethodChannel.Result) {
