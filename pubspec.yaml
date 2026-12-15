@@ -1,0 +1,50 @@
+name: orbit_vault
+description: Orbit utility app with a password vault and pedometer.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  google_sign_in: ^7.2.0
+  cloud_firestore: ^6.1.0
+  provider: ^6.1.5
+  health: ^13.3.2
+  image_picker: ^1.2.4
+  shared_preferences: ^2.5.4
+  flutter_local_notifications: ^17.0.0
+  timezone: ^0.9.4
+  image: ^4.13.1
+  gal: ^3.0.1
+  crop_your_image: ^2.0.1
+  firebase_storage: ^13.6.1
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  exif: ^3.3.0
+  video_player: ^2.14.1
+  crypto: ^3.0.8
+  path_provider: ^2.1.6
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: ComicNeue
+      fonts:
+        - asset: assets/fonts/ComicNeue-Regular.ttf
+        - asset: assets/fonts/ComicNeue-Bold.ttf
+          weight: 700
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-Variable.ttf
+
+

@@ -1,0 +1,9 @@
+{
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apkUrl": "https://github.com/OWNER/REPO/releases/download/v1.0.1/orbit-vault-1.0.1.apk",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "releaseNotes": "Describe the user-visible changes in this release.",
+  "publishedAt": "2026-01-02T03:04:05Z",
+  "mandatory": false
+}

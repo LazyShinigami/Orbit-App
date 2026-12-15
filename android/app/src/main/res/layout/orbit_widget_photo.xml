@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ow_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="6dp"
+    android:background="@drawable/orbit_widget_bg_cream">
+
+    <!-- Chrome views stay in the hierarchy so the shared renderer can update
+         every template safely, but a Polaroid widget shows the photo alone. -->
+    <ImageView
+        android:id="@+id/ow_accent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ow_icon"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/ow_service"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/ow_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/ow_photo"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/orbit_widget_photo"
+        android:background="@drawable/orbit_widget_photo_placeholder" />
+</LinearLayout>

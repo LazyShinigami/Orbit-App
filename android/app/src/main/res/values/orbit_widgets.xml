@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orbit_widget_service">ORBIT</string>
+    <string name="orbit_widget_status">READY</string>
+    <string name="orbit_widget_title">Orbit</string>
+    <string name="orbit_widget_subtitle">Tap to open</string>
+    <string name="orbit_widget_photo">Polaroid photo</string>
+</resources>

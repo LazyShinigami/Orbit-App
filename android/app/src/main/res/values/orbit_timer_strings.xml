@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orbit_timer_widget_t1_description">Control every running timer from your home screen.</string>
+    <string name="orbit_timer_widget_t2_description">Start any saved preset in one tap.</string>
+    <string name="orbit_timer_widget_t3_description">A dedicated countdown for one chosen timer.</string>
+    <string name="orbit_timer_widget_t4_description">Run a sequential timer routine with live stage controls.</string>
+</resources>

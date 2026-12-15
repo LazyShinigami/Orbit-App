@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="80dp" android:viewportWidth="96" android:viewportHeight="80">
+    <!-- The reference's dot-built walking figure and contrasting motion slash. -->
+    <path android:fillColor="@color/pedometer_widget_text" android:pathData="M26,5a4,4 0,1 0,0.1 0z M36,5a4,4 0,1 0,0.1 0z M26,13a4,4 0,1 0,0.1 0z M36,13a4,4 0,1 0,0.1 0z M22,21a4,4 0,1 0,0.1 0z M30,21a4,4 0,1 0,0.1 0z M40,21a4,4 0,1 0,0.1 0z M16,29a4,4 0,1 0,0.1 0z M24,29a4,4 0,1 0,0.1 0z M34,29a4,4 0,1 0,0.1 0z M44,29a4,4 0,1 0,0.1 0z M6,40a4,4 0,1 0,0.1 0z M16,36a4,4 0,1 0,0.1 0z M29,38a4,4 0,1 0,0.1 0z M37,38a4,4 0,1 0,0.1 0z M29,48a4,4 0,1 0,0.1 0z M37,48a4,4 0,1 0,0.1 0z M25,56a4,4 0,1 0,0.1 0z M34,56a4,4 0,1 0,0.1 0z M20,65a4,4 0,1 0,0.1 0z M10,74a4,4 0,1 0,0.1 0z M43,65a4,4 0,1 0,0.1 0z M53,74a4,4 0,1 0,0.1 0z" />
+    <path android:fillColor="@color/pedometer_widget_border" android:pathData="M75,70a3,3 0,1 0,0.1 0z M78,65L89,45a3,3 0,1 0,5,3L83,69a3,3 0,1 0,-5,-4z" />
+</vector>

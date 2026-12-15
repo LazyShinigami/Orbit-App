@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_open" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center" android:orientation="vertical" android:padding="12dp" android:background="@drawable/pedometer_widget_background">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="72dp">
+        <ImageView android:id="@+id/widget_mark" android:layout_width="86dp" android:layout_height="70dp"
+            android:layout_gravity="center" android:src="@drawable/pedometer_widget_mark"
+            android:contentDescription="Dotted Orbit walking figure" />
+        <TextView android:id="@+id/widget_app_link" android:layout_width="32dp" android:layout_height="32dp"
+            android:layout_gravity="top|end" android:gravity="center" android:text="↗"
+            android:textColor="@color/pedometer_widget_muted" android:textSize="18sp" android:contentDescription="Open pedometer" />
+    </FrameLayout>
+    <TextView android:id="@+id/widget_percent" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="--%" android:textColor="@color/pedometer_widget_text" android:textSize="31sp"
+        android:fontFamily="monospace" android:textStyle="bold" android:includeFontPadding="false" />
+    <TextView android:id="@+id/widget_goal" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="of 10,000 steps done. More." android:textColor="@color/pedometer_widget_muted"
+        android:textSize="10sp" android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" />
+    <LinearLayout android:id="@+id/widget_metrics" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:visibility="gone" android:paddingTop="8dp">
+        <include layout="@layout/pedometer_widget_metric_steps" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include layout="@layout/pedometer_widget_metric_distance" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <include layout="@layout/pedometer_widget_metric_screen_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+    </LinearLayout>
+</LinearLayout>

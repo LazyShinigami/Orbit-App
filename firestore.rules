@@ -1,0 +1,407 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      // Keep user profile records private; service data lives in service roots.
+      allow read, write: if false;
+
+      match /passwords/{passwordId} {
+        // Temporary read/delete access lets the app migrate existing vault
+        // records to /vault. No new passwords may be written here.
+        allow read, delete: if signedInAs(userId)
+          && resource.data.ownerUid == userId;
+      }
+
+      match /notes/{noteId} {
+        // Temporary read/delete access for a one-time migration to /notes.
+        allow read, delete: if signedInAs(userId)
+          && resource.data.ownerUid == userId;
+        match /blocks/{blockId} {
+          allow read, delete: if signedInAs(userId)
+            && resource.data.ownerUid == userId;
+        }
+      }
+    }
+
+    match /vault/{passwordId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.username is string
+        && request.resource.data.password is string;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /notes/{noteId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.noteId is string
+        && request.resource.data.title is string
+        && request.resource.data.updatedAtMs is int;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.noteId is string
+        && request.resource.data.title is string
+        && request.resource.data.updatedAtMs is int;
+
+      match /blocks/{blockId} {
+        allow read, delete: if request.auth != null
+          && resource.data.ownerUid == request.auth.uid;
+        allow create: if request.auth != null
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.noteId == noteId
+          && request.resource.data.kind in ['text', 'image', 'audio']
+          && request.resource.data.position is int;
+        allow update: if request.auth != null
+          && resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.noteId == noteId
+          && request.resource.data.kind in ['text', 'image', 'audio']
+          && request.resource.data.position is int;
+      }
+    }
+
+    match /pedometer/{dayId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.date is string
+        && request.resource.data.steps is int
+        && request.resource.data.distanceMeters is number;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.date is string
+        && request.resource.data.steps is int
+        && request.resource.data.distanceMeters is number;
+    }
+
+    // Geo-Scrapbook media metadata and gallery collections. Original media
+    // bytes live in Google Drive; legacy records may still reference Firebase
+    // Storage until they are migrated.
+    match /geoMemories/{memoryId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.memoryId is string
+        && request.resource.data.storagePath is string;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /geoCollections/{collectionId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.collectionId is string
+        && request.resource.data.name is string
+        && request.resource.data.memoryIds is list;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Per-user daily plans. The app keeps a local copy and syncs each date here.
+    match /planner/{plannerDayId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'date', 'intention', 'tasks', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.date is string
+        && request.resource.data.intention is string
+        && request.resource.data.intention.size() <= 100
+        && request.resource.data.tasks is list
+        && request.resource.data.tasks.size() <= 100
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/planner/$(plannerDayId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    // Period Tracker records. Health entries are user-scoped and deliberately
+    // narrow: the app writes dates, symptom maps, flow, mood and private notes.
+    match /periodCycles/{cycleId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'id', 'startDate', 'endDate', 'note',
+          'updatedAtMs', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.id is string
+        && request.resource.data.id.size() <= 32
+        && request.resource.data.startDate is string
+        && request.resource.data.startDate.size() == 10
+        && (request.resource.data.endDate == null
+          || (request.resource.data.endDate is string
+            && request.resource.data.endDate.size() == 10))
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 160
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/periodCycles/$(cycleId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /periodLogs/{logId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'date', 'flow', 'symptoms', 'mood',
+          'medication', 'notes', 'updatedAtMs', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.date is string
+        && request.resource.data.date.size() == 10
+        && request.resource.data.flow is string
+        && request.resource.data.flow in ['none', 'light', 'medium', 'heavy']
+        && request.resource.data.symptoms is map
+        && request.resource.data.symptoms.size() <= 40
+        && request.resource.data.mood is string
+        && request.resource.data.mood.size() <= 60
+        && request.resource.data.medication is string
+        && request.resource.data.medication.size() <= 240
+        && request.resource.data.notes is string
+        && request.resource.data.notes.size() <= 1000
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/periodLogs/$(logId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /periodSettings/{settingsId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'cycleLength', 'periodLength',
+          'expectedPeriodReminder', 'expectedDaysBefore', 'expectedHour',
+          'expectedMinute', 'cycleStartReminder', 'cycleStartHour',
+          'cycleStartMinute', 'dailyLogReminder', 'dailyLogHour',
+          'dailyLogMinute', 'customReminders', 'detailedNotifications',
+          'updatedAtMs', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.cycleLength is int
+        && request.resource.data.cycleLength >= 20
+        && request.resource.data.cycleLength <= 45
+        && request.resource.data.periodLength is int
+        && request.resource.data.periodLength >= 1
+        && request.resource.data.periodLength <= 12
+        && request.resource.data.detailedNotifications is bool
+        && request.resource.data.customReminders is list
+        && request.resource.data.customReminders.size() <= 20
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/periodSettings/$(settingsId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    // Orbit Pulse habits, goals, check-ins and reminder settings.
+    match /pulseHabits/{habitId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'id', 'name', 'description', 'frequency',
+          'weekdays', 'timesPerWeek', 'startDate', 'target', 'unit', 'goalId',
+          'reminderMinutes', 'archived', 'createdAtMs', 'updatedAtMs',
+          'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.id is string
+        && request.resource.data.id.size() <= 80
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.frequency in [
+          'daily', 'selectedDays', 'timesPerWeek'
+        ]
+        && request.resource.data.weekdays is list
+        && request.resource.data.weekdays.size() <= 7
+        && request.resource.data.timesPerWeek is int
+        && request.resource.data.timesPerWeek >= 1
+        && request.resource.data.timesPerWeek <= 7
+        && request.resource.data.startDate is string
+        && request.resource.data.startDate.size() == 10
+        && (request.resource.data.target == null
+          || (request.resource.data.target is number
+            && request.resource.data.target > 0))
+        && request.resource.data.unit is string
+        && request.resource.data.unit.size() <= 30
+        && (request.resource.data.goalId == null
+          || request.resource.data.goalId is string)
+        && request.resource.data.reminderMinutes is list
+        && request.resource.data.reminderMinutes.size() <= 20
+        && request.resource.data.archived is bool
+        && request.resource.data.createdAtMs is int
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/pulseHabits/$(habitId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /pulseGoals/{goalId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'id', 'title', 'description', 'target',
+          'current', 'unit', 'deadline', 'milestones', 'reminderMinutes',
+          'archived', 'createdAtMs', 'updatedAtMs', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.id is string
+        && request.resource.data.id.size() <= 80
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.target is number
+        && request.resource.data.target > 0
+        && request.resource.data.current is number
+        && request.resource.data.current >= 0
+        && request.resource.data.unit is string
+        && request.resource.data.unit.size() <= 30
+        && (request.resource.data.deadline == null
+          || (request.resource.data.deadline is string
+            && request.resource.data.deadline.size() == 10))
+        && request.resource.data.milestones is list
+        && request.resource.data.milestones.size() <= 10
+        && request.resource.data.reminderMinutes is list
+        && request.resource.data.reminderMinutes.size() <= 20
+        && request.resource.data.archived is bool
+        && request.resource.data.createdAtMs is int
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/pulseGoals/$(goalId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /pulseLogs/{logId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'habitId', 'date', 'status',
+          'updatedAtMs', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.habitId is string
+        && request.resource.data.habitId.size() <= 80
+        && request.resource.data.date is string
+        && request.resource.data.date.size() == 10
+        && request.resource.data.status in ['done', 'partial', 'skipped']
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/pulseLogs/$(logId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /pulseSettings/{settingsId} {
+      allow read, delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'ownerEmail', 'remindersEnabled', 'quietHoursEnabled',
+          'quietStartMinute', 'quietEndMinute', 'updatedAtMs', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.remindersEnabled is bool
+        && request.resource.data.quietHoursEnabled is bool
+        && request.resource.data.quietStartMinute is int
+        && request.resource.data.quietStartMinute >= 0
+        && request.resource.data.quietStartMinute < 1440
+        && request.resource.data.quietEndMinute is int
+        && request.resource.data.quietEndMinute >= 0
+        && request.resource.data.quietEndMinute < 1440
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAt is timestamp
+        && (!exists(/databases/$(database)/documents/pulseSettings/$(settingsId))
+          || resource.data.ownerUid == request.auth.uid);
+    }
+
+    // Per-user file manifest for the Backup Toolkit. File contents stay in the
+    // user's selected Drive folder; Firestore stores only metadata and IDs.
+    match /backupLogs/{userId}/files/{fileId} {
+      allow read, delete: if signedInAs(userId);
+      allow create: if signedInAs(userId)
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'sourceFolderId', 'sourceFolderName', 'relativePath',
+          'displayName', 'mimeType', 'size', 'lastModifiedMs', 'fingerprint',
+          'destinationUri', 'destinationName', 'updatedAt'
+        ])
+        && request.resource.data.ownerUid == userId
+        && request.resource.data.sourceFolderId is string
+        && request.resource.data.relativePath is string
+        && request.resource.data.relativePath.size() <= 2048
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 255
+        && request.resource.data.mimeType is string
+        && request.resource.data.size is int
+        && request.resource.data.lastModifiedMs is int
+        && request.resource.data.fingerprint is string
+        && request.resource.data.destinationUri is string
+        && request.resource.data.destinationName is string
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if signedInAs(userId)
+        && resource.data.ownerUid == userId
+        && request.resource.data.ownerUid == userId
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'sourceFolderId', 'sourceFolderName', 'relativePath',
+          'displayName', 'mimeType', 'size', 'lastModifiedMs', 'fingerprint',
+          'destinationUri', 'destinationName', 'updatedAt'
+        ])
+        && request.resource.data.sourceFolderId is string
+        && request.resource.data.relativePath is string
+        && request.resource.data.relativePath.size() <= 2048
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 255
+        && request.resource.data.mimeType is string
+        && request.resource.data.size is int
+        && request.resource.data.lastModifiedMs is int
+        && request.resource.data.fingerprint is string
+        && request.resource.data.destinationUri is string
+        && request.resource.data.destinationName is string
+        && request.resource.data.updatedAt is timestamp;
+    }
+  }
+}
