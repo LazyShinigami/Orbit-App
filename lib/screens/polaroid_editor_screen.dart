@@ -106,7 +106,7 @@ class _PolaroidEditorScreenState extends State<PolaroidEditorScreen> {
             tooltip: 'Discard',
           ),
           title: const Text(
-            'EDIT POLAROID',
+            'EDIT SNAP',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w900,
@@ -672,7 +672,7 @@ class _PolaroidEditorScreenState extends State<PolaroidEditorScreen> {
           Row(
             children: [
               const Text(
-                'CAPTION ON THE POLAROID',
+                'CAPTION ON THE SNAP',
                 style: TextStyle(
                   color: AppTheme.muted,
                   fontSize: 9,
@@ -885,7 +885,7 @@ class _PolaroidEditorScreenState extends State<PolaroidEditorScreen> {
               CircularProgressIndicator(color: AppTheme.teal),
               SizedBox(height: 16),
               Text(
-                'Framing your Polaroid…',
+                'Framing your snap…',
                 style: TextStyle(
                   color: AppTheme.ink,
                   fontSize: 12,
@@ -1010,7 +1010,7 @@ class _PolaroidEditorScreenState extends State<PolaroidEditorScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      _showMessage('That Polaroid could not be saved. Please try again.');
+      _showMessage('That snap could not be saved. Please try again.');
     }
   }
 

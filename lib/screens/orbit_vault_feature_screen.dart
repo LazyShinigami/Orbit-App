@@ -94,7 +94,7 @@ class _OrbitVaultFeatureScreenState extends State<OrbitVaultFeatureScreen> {
   }
 
   Widget _loadError() => Scaffold(
-    appBar: AppBar(title: const Text('Orbit Vault')),
+    appBar: AppBar(title: const Text('Vault')),
     body: Center(
       child: Padding(
         padding: const EdgeInsets.all(28),
@@ -102,7 +102,7 @@ class _OrbitVaultFeatureScreenState extends State<OrbitVaultFeatureScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              'Could not load Orbit Vault',
+              'Could not load Vault',
               style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 18,

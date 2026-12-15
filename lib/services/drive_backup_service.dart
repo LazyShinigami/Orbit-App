@@ -424,7 +424,7 @@ class DriveBackupService {
     var migratedLegacy = 0;
     var migrationFailures = <String>[];
     try {
-      onProgress?.call('Migrating legacy Geo-Scrapbook media…');
+      onProgress?.call('Migrating legacy Atlas media…');
       final migration = await GeoScrapbookService(user: user)
           .migrateLegacyMedia(
             onProgress: (done, total) {
@@ -467,7 +467,7 @@ class DriveBackupService {
     }
     if (folderId == null || folderId.isEmpty) {
       throw const GoogleDriveException(
-        'The active Drive backup does not contain a Period Tracker folder.',
+        'The active Drive backup does not contain a Bloom folder.',
       );
     }
     final files = await drive.listFolderFiles(folderId);
@@ -476,7 +476,7 @@ class DriveBackupService {
         .toList(growable: false);
     if (candidates.isEmpty) {
       throw const GoogleDriveException(
-        'No Period Tracker backup metadata was found in the active version.',
+        'No Bloom backup metadata was found in the active version.',
       );
     }
     candidates.sort((a, b) {
@@ -496,9 +496,7 @@ class DriveBackupService {
     final raw = await File(path).readAsString();
     final decoded = jsonDecode(raw);
     if (decoded is! Map) {
-      throw const FormatException(
-        'The Period Tracker backup file is not valid JSON.',
-      );
+      throw const FormatException('The Bloom backup file is not valid JSON.');
     }
     final payload = <String, dynamic>{};
     for (final entry in decoded.entries) {
@@ -525,7 +523,7 @@ class DriveBackupService {
     }
     if (folderId == null || folderId.isEmpty) {
       throw const GoogleDriveException(
-        'The active Drive backup does not contain an Orbit Pulse folder.',
+        'The active Drive backup does not contain a Ritual folder.',
       );
     }
     final files = await drive.listFolderFiles(folderId);
@@ -534,7 +532,7 @@ class DriveBackupService {
         .toList(growable: false);
     if (candidates.isEmpty) {
       throw const GoogleDriveException(
-        'No Orbit Pulse backup metadata was found in the active version.',
+        'No Ritual backup metadata was found in the active version.',
       );
     }
     candidates.sort((a, b) {
@@ -554,9 +552,7 @@ class DriveBackupService {
     final raw = await File(path).readAsString();
     final decoded = jsonDecode(raw);
     if (decoded is! Map) {
-      throw const FormatException(
-        'The Orbit Pulse backup file is not valid JSON.',
-      );
+      throw const FormatException('The Ritual backup file is not valid JSON.');
     }
     final payload = <String, dynamic>{};
     for (final entry in decoded.entries) {

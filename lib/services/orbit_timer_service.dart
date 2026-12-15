@@ -6,6 +6,35 @@ import 'package:flutter/services.dart';
 
 import '../models/orbit_timer.dart';
 
+class TimerAlarmSound {
+  const TimerAlarmSound({
+    required this.uri,
+    required this.label,
+    required this.silent,
+  });
+
+  final String uri;
+  final String label;
+  final bool silent;
+
+  factory TimerAlarmSound.fromMap(Map<String, dynamic> map) => TimerAlarmSound(
+    uri: (map['uri'] as String?) ?? '',
+    label: (map['label'] as String?)?.trim().isNotEmpty == true
+        ? (map['label'] as String).trim()
+        : 'System alarm',
+    silent: map['silent'] == true,
+  );
+}
+
+class TimerAlarmSoundException implements Exception {
+  const TimerAlarmSoundException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
 /// Bridge to the native Orbit Timer engine.
 ///
 /// The Kotlin engine owns presets, sessions, queues and history. Flutter only
@@ -175,6 +204,58 @@ class OrbitTimerService {
       return false;
     } on MissingPluginException {
       return false;
+    }
+  }
+
+  /// Reads the selected system alarm tone used when a timer finishes.
+  static Future<TimerAlarmSound> alarmSound() async {
+    if (!supported) {
+      return const TimerAlarmSound(
+        uri: '',
+        label: 'System alarm',
+        silent: false,
+      );
+    }
+    try {
+      final map = await _methods.invokeMapMethod<dynamic, dynamic>(
+        'alarmSound',
+      );
+      return TimerAlarmSound.fromMap(
+        map == null ? const {} : Map<String, dynamic>.from(map),
+      );
+    } on PlatformException {
+      return const TimerAlarmSound(
+        uri: '',
+        label: 'System alarm',
+        silent: false,
+      );
+    } on MissingPluginException {
+      return const TimerAlarmSound(
+        uri: '',
+        label: 'System alarm',
+        silent: false,
+      );
+    }
+  }
+
+  /// Opens the Android system alarm-sound picker. Returns null when the user
+  /// cancels; a real picker failure is surfaced so the UI can report it.
+  static Future<TimerAlarmSound?> pickAlarmSound() async {
+    if (!supported) return null;
+    try {
+      final map = await _methods.invokeMapMethod<dynamic, dynamic>(
+        'pickAlarmSound',
+      );
+      if (map == null) return null;
+      return TimerAlarmSound.fromMap(Map<String, dynamic>.from(map));
+    } on PlatformException catch (error) {
+      throw TimerAlarmSoundException(
+        error.message ?? 'Android could not open the alarm sound picker.',
+      );
+    } on MissingPluginException {
+      throw const TimerAlarmSoundException(
+        'The alarm sound picker is only available in the Android app.',
+      );
     }
   }
 

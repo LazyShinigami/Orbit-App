@@ -734,7 +734,7 @@ class _DayPlannerScreenState extends State<DayPlannerScreen>
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Day Planner',
+          'Daybook',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
         actions: [

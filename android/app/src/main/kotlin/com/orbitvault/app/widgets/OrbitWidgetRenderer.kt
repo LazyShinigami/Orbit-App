@@ -809,7 +809,7 @@ object OrbitWidgetRenderer {
         }
         bindRows(frame, rows)
         hideBelow(frame, R.id.ow_subtitle, 160)
-        setFooter(frame, "Open Orbit Pulse", OrbitWidgetIntents.ROUTE_PULSE)
+        setFooter(frame, "Open Ritual", OrbitWidgetIntents.ROUTE_PULSE)
         hideBelow(frame, R.id.ow_footer, 160)
     }
 
@@ -898,7 +898,7 @@ object OrbitWidgetRenderer {
                 mutedColor = frame.palette.mutedText,
             ),
         )
-        setFooter(frame, "Open Orbit Pulse", OrbitWidgetIntents.ROUTE_PULSE)
+        setFooter(frame, "Open Ritual", OrbitWidgetIntents.ROUTE_PULSE)
         hideBelow(frame, R.id.ow_title, 150)
         hideBelow(frame, R.id.ow_subtitle, 150)
         hideBelow(frame, R.id.ow_metric_label, 160)
@@ -933,7 +933,7 @@ object OrbitWidgetRenderer {
             R.id.ow_root,
             OrbitWidgetIntents.openRoute(frame.context, frame.widgetId * 7 + 10, OrbitWidgetIntents.ROUTE_GEO, argument),
         )
-        setFooter(frame, "Open Geo-Scrapbook", OrbitWidgetIntents.ROUTE_GEO)
+        setFooter(frame, "Open Atlas", OrbitWidgetIntents.ROUTE_GEO)
         hideBelow(frame, R.id.ow_subtitle, 150)
         hideBelow(frame, R.id.ow_footer, 160)
     }
@@ -997,7 +997,7 @@ object OrbitWidgetRenderer {
         )
         setTitle(
             frame,
-            if (data.stepsAvailable) "$percentValue% of ${formatNumber(data.goal)}" else "Pedometer not set up",
+            if (data.stepsAvailable) "$percentValue% of ${formatNumber(data.goal)}" else "Stride not set up",
             if (data.tracking) "A walk is tracking now." else "Your daily movement at a glance.",
         )
         frame.views.setTextViewText(R.id.ow_metric_label, "STEPS TODAY")
@@ -1228,13 +1228,13 @@ object OrbitWidgetRenderer {
 
     private fun emptyMessage(kind: OrbitWidgetKind): String = when (kind.service) {
         OrbitWidgetService.PASSWORD -> "No accounts yet · tap to add one"
-        OrbitWidgetService.PEDOMETER -> "Open Pedometer to set up tracking"
+        OrbitWidgetService.PEDOMETER -> "Open Stride to set up tracking"
         OrbitWidgetService.NOTES -> "No notes yet · tap to write one"
         OrbitWidgetService.PLANNER -> "A fresh page · tap to plan"
         OrbitWidgetService.PERIOD -> "No cycle data yet"
         OrbitWidgetService.HABITS -> "No habits yet · tap to begin"
         OrbitWidgetService.GEO -> "No memories yet · tap to explore"
-        OrbitWidgetService.POLAROID -> "No Polaroids yet · tap to capture"
+        OrbitWidgetService.POLAROID -> "No snaps yet · tap to capture"
     }
 
     private fun loadBitmap(path: String): Bitmap? = runCatching {

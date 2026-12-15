@@ -15,8 +15,8 @@ class PeriodNotificationService {
       PeriodNotificationService._();
 
   static const String _channelId = 'orbit_period_reminders';
-  static const String _channelName = 'Orbit reminders';
-  static const String _channelDescription = 'Private Orbit reminders';
+  static const String _channelName = 'Bloom reminders';
+  static const String _channelDescription = 'Private Bloom reminders';
   static const int _idBase = 712000000;
   static const int _dailyHorizonDays = 14;
 

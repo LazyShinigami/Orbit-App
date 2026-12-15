@@ -35,17 +35,40 @@ class _OrbitTimerScreenState extends State<OrbitTimerScreen> {
   String? _categoryFilter;
   bool _favouritesOnly = false;
   bool _openedInitial = false;
+  TimerAlarmSound? _alarmSound;
 
   @override
   void initState() {
     super.initState();
     _tab = widget.initialTab.clamp(0, 3);
     _load();
+    _loadAlarmSound();
     _changes = OrbitTimerService.changes.listen((_) => _load());
     _ticker = Timer.periodic(const Duration(milliseconds: 500), (_) {
       if (!mounted) return;
       setState(() => _now = DateTime.now());
     });
+  }
+
+  Future<void> _loadAlarmSound() async {
+    final sound = await OrbitTimerService.alarmSound();
+    if (!mounted) return;
+    setState(() => _alarmSound = sound);
+  }
+
+  Future<void> _chooseAlarmSound() async {
+    try {
+      final sound = await OrbitTimerService.pickAlarmSound();
+      if (sound == null || !mounted) return;
+      setState(() => _alarmSound = sound);
+      _notify(
+        sound.silent
+            ? 'Timer alarms are now silent.'
+            : 'Timer alarm set to ${sound.label}.',
+      );
+    } on TimerAlarmSoundException catch (error) {
+      _notify(error.message);
+    }
   }
 
   @override
@@ -97,6 +120,8 @@ class _OrbitTimerScreenState extends State<OrbitTimerScreen> {
   }
 
   Future<void> _startPreset(TimerPreset preset) async {
+    final notifications = await OrbitTimerService.ensureNotifications();
+    if (!mounted) return;
     final session = await OrbitTimerService.startPreset(preset.id);
     await _load();
     if (!mounted) return;
@@ -104,17 +129,25 @@ class _OrbitTimerScreenState extends State<OrbitTimerScreen> {
       _notify('Could not start ${preset.name}.');
       return;
     }
+    if (!notifications) {
+      _notify('Timer started. Allow notifications to see ongoing controls.');
+    }
     setState(() => _tab = 0);
     _openSession(session.id);
   }
 
   Future<void> _startQueue(TimerQueue queue) async {
+    final notifications = await OrbitTimerService.ensureNotifications();
+    if (!mounted) return;
     final session = await OrbitTimerService.startQueue(queue.id);
     await _load();
     if (!mounted) return;
     if (session == null) {
       _notify('Add at least one stage to this queue first.');
       return;
+    }
+    if (!notifications) {
+      _notify('Timer started. Allow notifications to see ongoing controls.');
     }
     setState(() => _tab = 0);
     _openSession(session.id);
@@ -176,7 +209,7 @@ class _OrbitTimerScreenState extends State<OrbitTimerScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Orbit Timer',
+                  'Tempo',
                   style: TextStyle(
                     color: palette.ink,
                     fontSize: 29,
@@ -214,21 +247,32 @@ class _OrbitTimerScreenState extends State<OrbitTimerScreen> {
                 _notify(
                   allowed ? 'Notifications enabled.' : 'Notifications blocked.',
                 );
+              } else if (value == 'alarm') {
+                await _chooseAlarmSound();
               } else {
                 await _load();
                 _notify('Timer state refreshed.');
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(
+            itemBuilder: (_) => [
+              const PopupMenuItem(
                 value: 'refresh',
                 child: Text('Refresh timer state'),
               ),
-              PopupMenuItem(
+              const PopupMenuItem(
                 value: 'notifications',
                 child: Text('Notification access'),
               ),
-              PopupMenuItem(value: 'exact', child: Text('Exact alarm access')),
+              const PopupMenuItem(
+                value: 'exact',
+                child: Text('Exact alarm access'),
+              ),
+              PopupMenuItem(
+                value: 'alarm',
+                child: Text(
+                  'Alarm sound · ${_alarmSound?.label ?? 'System alarm'}',
+                ),
+              ),
             ],
           ),
         ],

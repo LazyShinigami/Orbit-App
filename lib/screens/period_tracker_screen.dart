@@ -113,7 +113,7 @@ class _PeriodTrackerScreenState extends State<PeriodTrackerScreen>
     } catch (error) {
       if (!mounted) return;
       setState(() {
-        _error = 'Period Tracker could not be opened. $error';
+        _error = 'Bloom could not be opened. $error';
         _loading = false;
       });
     }
@@ -928,7 +928,7 @@ class _PeriodTrackerScreenState extends State<PeriodTrackerScreen>
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Period Tracker',
+          'Bloom',
           style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -.4),
         ),
         actions: const [
@@ -1901,7 +1901,7 @@ class _PeriodTrackerScreenState extends State<PeriodTrackerScreen>
         _SectionLabel('PRIVACY'),
         _PrivacyNote(
           text:
-              'Period Tracker records are scoped to your signed-in account. '
+              'Bloom records are scoped to your signed-in account. '
               'They are stored locally and synced only to your own Firestore '
               'records. They are never uploaded to Firebase Storage, written to '
               'application logs, shared publicly or sent to analytics. Drive '
@@ -1923,7 +1923,7 @@ class _PeriodTrackerScreenState extends State<PeriodTrackerScreen>
               ),
               const SizedBox(height: 6),
               const Text(
-                'Reads the Period Tracker folder in your active backup version '
+                'Reads Bloom data in your active backup version '
                 'and merges records by date. Existing records are kept and '
                 'nothing is duplicated.',
                 style: TextStyle(

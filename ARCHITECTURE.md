@@ -33,6 +33,25 @@ introduced by the refactor.
 - Polaroid camera / collections (device media)
 - Widgets: 22 general Orbit widgets, 4 timer widgets, 5 wallet widgets
 
+### 2.1 Display names
+
+User-facing labels use short service names; storage identifiers, Firestore
+collection paths, Drive folder names, SharedPreferences keys and Kotlin/Flutter
+class names keep their original values so existing data and backups stay valid.
+
+| Display name | Service | Preserved identifiers |
+| --- | --- | --- |
+| Vault | Password vault / autofill | `vault`, `passwords` |
+| Stride | Pedometer | `pedometer`, `PedometerDataStore` |
+| Scribble | Notes | `notes` |
+| Daybook | Day Planner | `planner`, `Day Planner` folder |
+| Bloom | Period Tracker | `periodCycles`, `periodLogs`, `Period Tracker` folder |
+| Ritual | Orbit Pulse | `pulseHabits`, `pulseGoals`, `pulseLogs`, `Orbit Pulse` folder |
+| Tempo | Orbit Timer | native engine, `Orbit Timer` classes |
+| Tally | Orbit Wallet | wallet JSON document, wallet widgets |
+| Atlas | Geo-Scrapbook | `geoMemories`, `geoCollections`, `Geo-Scrapbook` folder |
+| Snaps | Polaroid camera / collection | device media, Polaroid gallery |
+
 Firestore path constants live in
 `lib/core/constants/firestore_collections.dart`.
 

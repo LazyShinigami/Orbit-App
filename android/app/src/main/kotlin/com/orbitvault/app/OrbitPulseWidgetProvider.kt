@@ -436,7 +436,7 @@ class OrbitPulseWidgetProvider : AppWidgetProvider() {
                     )
                     fallback.setTextViewText(
                         R.id.orbit_pulse_widget_empty,
-                        "Tap to open Orbit Pulse",
+                        "Tap to open Ritual",
                     )
                     manager.updateAppWidget(appWidgetId, fallback)
                 } catch (_: Exception) {

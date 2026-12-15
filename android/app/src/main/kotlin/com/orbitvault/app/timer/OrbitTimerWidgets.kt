@@ -193,7 +193,7 @@ object OrbitTimerWidgets {
         val views = RemoteViews(context.packageName, R.layout.orbit_timer_widget_t1)
         styleRoot(views, dark, accent, R.id.header_title)
         val sessions = activeSessions(state)
-        views.setTextViewText(R.id.header_title, "Orbit Timer")
+        views.setTextViewText(R.id.header_title, "Tempo")
         views.setTextViewText(
             R.id.header_status,
             if (sessions.isEmpty()) "READY" else "${sessions.size} ACTIVE",

@@ -15,7 +15,7 @@ class PulseNotificationService {
   static final PulseNotificationService instance = PulseNotificationService._();
 
   static const String _channelId = 'orbit_pulse_reminders';
-  static const String _channelName = 'Orbit Pulse reminders';
+  static const String _channelName = 'Ritual reminders';
   static const String _channelDescription =
       'Private reminders for your habits and goals';
   static const int _idBase = 640000000;
@@ -177,7 +177,7 @@ class PulseNotificationService {
           await schedule(
             sourceKey: 'habit:${habit.id}',
             when: when,
-            title: 'Orbit Pulse',
+            title: 'Ritual',
             body: 'A moment for ${habit.name}.',
           );
         }
@@ -206,7 +206,7 @@ class PulseNotificationService {
           await schedule(
             sourceKey: 'goal:${goal.id}',
             when: when,
-            title: 'Orbit Pulse',
+            title: 'Ritual',
             body: 'Keep ${goal.title} moving · ${goal.progressPercent}%.',
           );
         }

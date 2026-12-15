@@ -600,7 +600,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             _ServiceGrid(
               services: [
                 _ServiceSpec(
-                  title: 'Orbit Vault',
+                  title: 'Vault',
                   description: 'Every key, in its own safe orbit.',
                   eyebrow: 'PRIVATE BY DESIGN',
                   action: 'OPEN VAULT',
@@ -610,7 +610,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openVault,
                 ),
                 _ServiceSpec(
-                  title: 'Pedometer',
+                  title: 'Stride',
                   description: 'Find your own everyday rhythm.',
                   eyebrow: 'MOVE AT YOUR PACE',
                   action: 'VIEW ACTIVITY',
@@ -624,7 +624,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openPedometer,
                 ),
                 _ServiceSpec(
-                  title: 'Notes',
+                  title: 'Scribble',
                   description: 'Thoughts worth keeping close.',
                   eyebrow: 'YOUR THOUGHTS, IN ORDER',
                   action: 'OPEN NOTES',
@@ -638,7 +638,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openNotes,
                 ),
                 _ServiceSpec(
-                  title: 'Day Planner',
+                  title: 'Daybook',
                   description: 'Make room for what matters today.',
                   eyebrow: 'MAKE ROOM FOR TODAY',
                   action: 'PLAN YOUR DAY',
@@ -652,7 +652,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openDayPlanner,
                 ),
                 _ServiceSpec(
-                  title: 'Period Tracker',
+                  title: 'Bloom',
                   description:
                       'A private space for your cycle and daily notes.',
                   eyebrow: 'YOUR RHYTHM, YOUR DATA',
@@ -667,7 +667,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openPeriodTracker,
                 ),
                 _ServiceSpec(
-                  title: 'Orbit Pulse',
+                  title: 'Ritual',
                   description: 'Habits, streaks and goals in a steady rhythm.',
                   eyebrow: 'SMALL REPEATS, QUIET MOMENTUM',
                   action: 'OPEN PULSE',
@@ -681,7 +681,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openOrbitPulse,
                 ),
                 _ServiceSpec(
-                  title: 'Orbit Timer',
+                  title: 'Tempo',
                   description: 'Presets, routines and every countdown at once.',
                   eyebrow: 'GIVE THE MOMENT A SHAPE',
                   action: 'OPEN TIMER',
@@ -695,7 +695,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openOrbitTimer,
                 ),
                 _ServiceSpec(
-                  title: 'Orbit Wallet',
+                  title: 'Tally',
                   description:
                       'Money, budgets, trips and shared tabs in one calm place.',
                   eyebrow: 'EVERY LEDGER IN ORBIT',
@@ -710,7 +710,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openWallet,
                 ),
                 _ServiceSpec(
-                  title: 'Geo-Scrapbook',
+                  title: 'Atlas',
                   description: 'Pin the places that stay with you.',
                   eyebrow: 'A MAP OF YOUR MEMORIES',
                   action: 'OPEN SCRAPBOOK',
@@ -724,7 +724,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: _openGeoScrapbook,
                 ),
                 _ServiceSpec(
-                  title: 'Polaroid Collection',
+                  title: 'Snaps',
                   description:
                       'Your little moments, kept as private collections.',
                   eyebrow: 'LOOK BACK',
@@ -839,7 +839,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               Icons.favorite_outline_rounded,
               color: Color(0xFFE98BB1),
             ),
-            title: const Text('Period Tracker'),
+            title: const Text('Bloom'),
             subtitle: const Text('Private cycle · symptoms · reminders'),
             onTap: () {
               Navigator.pop(context);
@@ -851,7 +851,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               Icons.track_changes_rounded,
               color: Color(0xFFC7B8FF),
             ),
-            title: const Text('Orbit Pulse'),
+            title: const Text('Ritual'),
             subtitle: const Text('Habits · streaks · goals · widget'),
             onTap: () {
               Navigator.pop(context);

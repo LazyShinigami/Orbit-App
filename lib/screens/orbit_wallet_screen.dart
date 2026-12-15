@@ -569,7 +569,7 @@ class _OrbitWalletScreenState extends State<OrbitWalletScreen> {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  'Orbit Wallet',
+                  'Tally',
                   style: TextStyle(
                     color: palette.ink,
                     fontSize: 28,

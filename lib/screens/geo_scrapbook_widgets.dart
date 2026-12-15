@@ -198,7 +198,7 @@ class GeoErrorState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GeoEmptyState(
     icon: Icons.cloud_off_rounded,
-    title: 'The scrapbook could not open',
+    title: 'Atlas could not open',
     message: geoFriendlyError(error),
     action: FilledButton.icon(
       onPressed: onRetry,

@@ -1043,7 +1043,7 @@ class GeoScrapbookService {
     final folderId = layout.folderId('Geo-Scrapbook');
     if (folderId == null || folderId.isEmpty) {
       throw const GeoScrapbookException(
-        'The Google Drive Geo-Scrapbook folder is unavailable. '
+        'The Google Drive Atlas folder is unavailable. '
         'Reconnect Drive in Settings and try again.',
       );
     }
@@ -1296,7 +1296,7 @@ class GeoScrapbookService {
     final folderId = layout.folderId('Geo-Scrapbook');
     if (folderId == null || folderId.isEmpty) {
       throw const GeoScrapbookException(
-        'The Google Drive Geo-Scrapbook folder is unavailable. '
+        'The Google Drive Atlas folder is unavailable. '
         'Reconnect Drive in Settings and try again.',
       );
     }

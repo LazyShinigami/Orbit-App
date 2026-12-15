@@ -320,7 +320,7 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
       );
       if (!mounted || saved == null) return;
       setState(() => _lastPolaroid = saved);
-      _showMessage('Polaroid saved to your gallery.');
+      _showMessage('Snap saved to your gallery.');
     } on PolaroidException catch (error) {
       _showMessage(error.message);
     } catch (_) {
@@ -422,7 +422,7 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
         backgroundColor: Colors.black,
         foregroundColor: AppTheme.ink,
         title: const Text(
-          'POLAROID CAMERA',
+          'SNAPS CAMERA',
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w900,
@@ -572,7 +572,7 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
           const SizedBox(height: 7),
           const Text(
             'Orbit opens the full camera app installed on your phone. When '
-            'you return, the newest shot is loaded into the Polaroid editor '
+            'you return, the newest shot is loaded into the Snaps editor '
             'automatically.',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -716,7 +716,7 @@ class _PolaroidCameraScreenState extends State<PolaroidCameraScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'LAST POLAROID',
+                'LAST SNAP',
                 style: TextStyle(
                   color: AppTheme.muted,
                   fontSize: 9,

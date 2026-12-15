@@ -795,7 +795,7 @@ class WalletWidgetConfigActivity : Activity() {
     }
 
     private fun titleFor(type: String) = when (type) {
-        WalletWidgets.TYPE_W1 -> "Wallet snapshot"
+        WalletWidgets.TYPE_W1 -> "Tally snapshot"
         WalletWidgets.TYPE_W2 -> "Quick expense"
         WalletWidgets.TYPE_W3 -> "Shared ledger"
         WalletWidgets.TYPE_W4 -> "Budget monitor"

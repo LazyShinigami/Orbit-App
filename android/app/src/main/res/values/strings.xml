@@ -1,11 +1,11 @@
 <resources>
     <string name="autofill_service_name">Orbit Vault</string>
     <string name="autofill_service_description">Suggest and save passwords in apps and websites that support Android Autofill.</string>
-    <string name="add_password_widget_description">Add a password to Orbit Vault</string>
+    <string name="add_password_widget_description">Add a password to Vault</string>
     <string name="note_widget_description">A resizable shortcut to a note in Orbit</string>
     <string name="planner_widget_description">A resizable view of your Orbit daily plan and progress</string>
-    <string name="pulse_widget_description">A resizable view of today’s Orbit Pulse habits and streaks</string>
-    <string name="pulse_widget_label">Orbit Pulse</string>
+    <string name="pulse_widget_description">A resizable view of today’s Ritual habits and streaks</string>
+    <string name="pulse_widget_label">Ritual</string>
     <string name="pedometer_widget_description">Today’s steps, distance, and screen time</string>
     <string name="pedometer_widget_title">ORBIT // ACTIVITY</string>
     <string name="pedometer_widget_goal_progress">Daily step goal progress</string>
@@ -13,6 +13,6 @@
     <string name="pedometer_metric_steps">STEPS</string>
     <string name="pedometer_metric_distance">DISTANCE</string>
     <string name="pedometer_metric_screen_time">SCREEN TIME</string>
-    <string name="health_permissions_rationale_title">Orbit Pedometer</string>
+    <string name="health_permissions_rationale_title">Stride</string>
     <string name="health_permissions_rationale_body">Orbit reads daily steps and walking distance from Health Connect to show your activity totals. Orbit does not write health records or upload this data to Orbit servers. You can revoke access in Health Connect settings.</string>
 </resources>

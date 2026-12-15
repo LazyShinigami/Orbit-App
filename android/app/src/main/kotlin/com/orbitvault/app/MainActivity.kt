@@ -17,6 +17,7 @@ import android.hardware.SensorManager
 import android.media.MediaMetadataRetriever
 import android.media.MediaPlayer
 import android.media.MediaRecorder
+import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.provider.DocumentsContract
@@ -90,6 +91,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     private var timerEventSink: EventChannel.EventSink? = null
     private var timerChangeReceiver: BroadcastReceiver? = null
     private var pendingTimerNotificationResult: MethodChannel.Result? = null
+    private var pendingAlarmSoundResult: MethodChannel.Result? = null
     private var pendingOrbitWidgetRoute: String? = null
     private var pendingOrbitWidgetRouteArg: String? = null
     private var pendingWidgetAction = false
@@ -520,6 +522,12 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                         OrbitTimerEngine.clearHistory(this)
                         result.success(null)
                     }
+                    "alarmSound" -> {
+                        result.success(OrbitTimerNotifications.alarmSound(this))
+                    }
+                    "pickAlarmSound" -> {
+                        launchAlarmSoundPicker(result)
+                    }
                     "prepareForUser" -> {
                         val changed = OrbitTimerStore.prepareForUser(
                             this,
@@ -538,6 +546,10 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                                 Manifest.permission.POST_NOTIFICATIONS,
                             ) == PackageManager.PERMISSION_GRANTED
                         ) {
+                            OrbitTimerNotifications.syncOngoing(
+                                this,
+                                OrbitTimerStore.read(this),
+                            )
                             result.success(true)
                         } else {
                             pendingTimerNotificationResult = result
@@ -1502,8 +1514,63 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         }
     }
 
+    private fun launchAlarmSoundPicker(result: MethodChannel.Result) {
+        if (pendingAlarmSoundResult != null) {
+            result.error(
+                "alarm_picker_busy",
+                "A sound picker is already open.",
+                null,
+            )
+            return
+        }
+        pendingAlarmSoundResult = result
+        val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+            putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
+            putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Timer alarm sound")
+            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+            putExtra(
+                RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI,
+                Settings.System.DEFAULT_ALARM_ALERT_URI,
+            )
+            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
+            putExtra(
+                RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                OrbitTimerNotifications.selectedAlarmUri(this@MainActivity),
+            )
+        }
+        try {
+            startActivityForResult(intent, REQUEST_TIMER_ALARM_SOUND)
+        } catch (error: ActivityNotFoundException) {
+            pendingAlarmSoundResult = null
+            result.error(
+                "alarm_picker_unavailable",
+                "This device has no system alarm sound picker.",
+                null,
+            )
+        }
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_TIMER_ALARM_SOUND) {
+            val result = pendingAlarmSoundResult ?: return
+            pendingAlarmSoundResult = null
+            if (resultCode != RESULT_OK || data == null) {
+                result.success(null)
+                return
+            }
+            val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                data.getParcelableExtra(
+                    RingtoneManager.EXTRA_RINGTONE_PICKED_URI,
+                    Uri::class.java,
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                data.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+            }
+            result.success(OrbitTimerNotifications.saveAlarmSound(this, uri))
+            return
+        }
         if (requestCode == REQUEST_DRIVE_AUTHORIZATION) {
             val result = pendingDriveAuthorizationResult ?: return
             if (resultCode != RESULT_OK || data == null) {
@@ -2072,7 +2139,11 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         if (requestCode == REQUEST_TIMER_NOTIFICATIONS) {
             val result = pendingTimerNotificationResult
             pendingTimerNotificationResult = null
-            result?.success(grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED)
+            val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
+            if (granted) {
+                OrbitTimerNotifications.syncOngoing(this, OrbitTimerStore.read(this))
+            }
+            result?.success(granted)
             return
         }
         if (requestCode == REQUEST_RECORD_AUDIO) {
@@ -2172,6 +2243,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         private const val REQUEST_MEDIA_PERMISSION = 2408
         private const val REQUEST_GEO_MEDIA_PERMISSION = 2409
         private const val REQUEST_TIMER_NOTIFICATIONS = 2410
+        private const val REQUEST_TIMER_ALARM_SOUND = 2411
         private const val REQUEST_BACKUP_FOLDER = 2405
         private const val REQUEST_DRIVE_AUTHORIZATION = 2406
         private const val DRIVE_FILE_SCOPE = "https://www.googleapis.com/auth/drive.file"

@@ -95,7 +95,7 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
     } catch (error) {
       if (!mounted) return;
       setState(() {
-        _error = 'Orbit Pulse could not be opened. $error';
+        _error = 'Ritual could not be opened. $error';
         _loading = false;
       });
     }
@@ -238,7 +238,7 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
     final confirmed = await _confirm(
       title: 'Delete ${habit.name}?',
       message:
-          'The habit will be removed from Orbit Pulse. Existing check-ins '
+          'The habit will be removed from Ritual. Existing check-ins '
           'remain stored locally and in your backup.',
       action: 'Delete habit',
     );
@@ -403,9 +403,9 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
   Future<void> _restoreFromDrive() async {
     final user = context.read<AuthUserProvider>().user;
     final confirmed = await _confirm(
-      title: 'Restore Orbit Pulse?',
+      title: 'Restore Ritual?',
       message:
-          'Merge the latest Orbit Pulse folder from your active Google Drive '
+          'Merge the latest Ritual data from your active Google Drive '
           'backup. Records are matched by id and date, so restoring twice '
           'does not create duplicates.',
       action: 'Restore',
@@ -419,11 +419,11 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
       final records = summary.totalRecords;
       _showMessage(
         records == 0
-            ? 'Orbit Pulse backup had no newer records.'
-            : 'Restored $records Orbit Pulse records.',
+            ? 'Ritual backup had no newer records.'
+            : 'Restored $records Ritual records.',
       );
     } catch (error) {
-      _showMessage('Orbit Pulse restore failed. $error');
+      _showMessage('Ritual restore failed. $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -563,7 +563,7 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
           children: [
             Icon(Icons.track_changes_rounded, color: _violet, size: 20),
             SizedBox(width: 9),
-            Text('Orbit Pulse', style: TextStyle(fontWeight: FontWeight.w800)),
+            Text('Ritual', style: TextStyle(fontWeight: FontWeight.w800)),
           ],
         ),
         actions: [
@@ -1816,7 +1816,7 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
           subtitle: 'Interactive, resizable, and independent of the app',
           children: [
             const Text(
-              'Add Orbit Pulse from your launcher’s widget picker. Resize it '
+              'Add Ritual from your launcher’s widget picker. Resize it '
               'freely: the compact view shows two habits, while wider and taller '
               'instances show up to four. Check and skip actions update locally '
               'first, then sync to Firestore when Orbit next opens.',
@@ -1845,7 +1845,7 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
         _settingsCard(
           icon: Icons.backup_outlined,
           title: 'Backup and restore',
-          subtitle: 'Orbit Pulse folder · Google Drive',
+          subtitle: 'Google Drive · stored in your backup',
           children: [
             Text(
               '$habitCount habits · $goalCount goals · $logCount check-ins '
@@ -1867,7 +1867,7 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
             ),
             const SizedBox(height: 6),
             const Text(
-              'Back up all from the home menu includes Orbit Pulse with no '
+              'Back up all from the home menu includes Ritual with no '
               'duplicate records. Restores merge by id and date.',
               style: TextStyle(color: AppTheme.muted, fontSize: 10),
             ),
@@ -1875,7 +1875,7 @@ class _OrbitPulseScreenState extends State<OrbitPulseScreen>
         ),
         const SizedBox(height: 18),
         const Text(
-          'Orbit Pulse keeps unscheduled days neutral. A missed scheduled day '
+          'Ritual keeps unscheduled days neutral. A missed scheduled day '
           'breaks a streak; an unscheduled day never does.',
           textAlign: TextAlign.center,
           style: TextStyle(color: AppTheme.muted, fontSize: 10, height: 1.4),

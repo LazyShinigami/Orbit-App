@@ -18,7 +18,7 @@ class PlannerNotificationService {
       PlannerNotificationService._();
 
   static const String _channelId = 'orbit_planner_reminders';
-  static const String _channelName = 'Planner Reminders';
+  static const String _channelName = 'Daybook reminders';
   static const String _channelDescription =
       'Reminders for your scheduled day plans';
 

@@ -48,13 +48,13 @@
             <intent-filter><action android:name="android.service.autofill.AutofillService" /></intent-filter>
             <meta-data android:name="android.autofill" android:resource="@xml/autofill_service" />
         </service>
-        <receiver android:name=".widgets.P4WidgetProvider" android:exported="true" android:label="Orbit · Favourite accounts">
+        <receiver android:name=".widgets.P4WidgetProvider" android:exported="true" android:label="Vault · Favourite accounts">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_p4_info" />
         </receiver>
-        <receiver android:name=".widgets.Pd1WidgetProvider" android:exported="true" android:label="Orbit · Live steps">
+        <receiver android:name=".widgets.Pd1WidgetProvider" android:exported="true" android:label="Stride · Live steps">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -65,7 +65,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pd1_info" />
         </receiver>
-        <receiver android:name=".widgets.Pd2WidgetProvider" android:exported="true" android:label="Orbit · Daily steps">
+        <receiver android:name=".widgets.Pd2WidgetProvider" android:exported="true" android:label="Stride · Daily steps">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -74,7 +74,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pd2_info" />
         </receiver>
-        <receiver android:name=".widgets.Pd5WidgetProvider" android:exported="true" android:label="Orbit · Weekly steps">
+        <receiver android:name=".widgets.Pd5WidgetProvider" android:exported="true" android:label="Stride · Weekly steps">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -83,7 +83,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pd5_info" />
         </receiver>
-        <receiver android:name=".widgets.Pd4WidgetProvider" android:exported="true" android:label="Orbit · Walk session">
+        <receiver android:name=".widgets.Pd4WidgetProvider" android:exported="true" android:label="Stride · Walk session">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -94,25 +94,25 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pd4_info" />
         </receiver>
-        <receiver android:name=".widgets.N1WidgetProvider" android:exported="true" android:label="Orbit · Pinned note">
+        <receiver android:name=".widgets.N1WidgetProvider" android:exported="true" android:label="Scribble · Pinned note">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_n1_info" />
         </receiver>
-        <receiver android:name=".widgets.N2WidgetProvider" android:exported="true" android:label="Orbit · Recent notes">
+        <receiver android:name=".widgets.N2WidgetProvider" android:exported="true" android:label="Scribble · Recent notes">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_n2_info" />
         </receiver>
-        <receiver android:name=".widgets.N3WidgetProvider" android:exported="true" android:label="Orbit · Quick capture">
+        <receiver android:name=".widgets.N3WidgetProvider" android:exported="true" android:label="Scribble · Quick capture">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_n3_info" />
         </receiver>
-        <receiver android:name=".widgets.D1WidgetProvider" android:exported="true" android:label="Orbit · Today">
+        <receiver android:name=".widgets.D1WidgetProvider" android:exported="true" android:label="Daybook · Today">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -121,7 +121,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_d1_info" />
         </receiver>
-        <receiver android:name=".widgets.D2WidgetProvider" android:exported="true" android:label="Orbit · Planner focus">
+        <receiver android:name=".widgets.D2WidgetProvider" android:exported="true" android:label="Daybook · Focus">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -130,7 +130,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_d2_info" />
         </receiver>
-        <receiver android:name=".widgets.D5WidgetProvider" android:exported="true" android:label="Orbit · Week ahead">
+        <receiver android:name=".widgets.D5WidgetProvider" android:exported="true" android:label="Daybook · Week ahead">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -139,7 +139,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_d5_info" />
         </receiver>
-        <receiver android:name=".widgets.Pt1WidgetProvider" android:exported="true" android:label="Orbit · Cycle status">
+        <receiver android:name=".widgets.Pt1WidgetProvider" android:exported="true" android:label="Bloom · Cycle status">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -148,7 +148,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pt1_info" />
         </receiver>
-        <receiver android:name=".widgets.Pt2WidgetProvider" android:exported="true" android:label="Orbit · Cycle prediction">
+        <receiver android:name=".widgets.Pt2WidgetProvider" android:exported="true" android:label="Bloom · Cycle prediction">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -157,7 +157,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pt2_info" />
         </receiver>
-        <receiver android:name=".widgets.Pt3WidgetProvider" android:exported="true" android:label="Orbit · Cycle quick log">
+        <receiver android:name=".widgets.Pt3WidgetProvider" android:exported="true" android:label="Bloom · Cycle quick log">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -166,7 +166,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pt3_info" />
         </receiver>
-        <receiver android:name=".widgets.H1WidgetProvider" android:exported="true" android:label="Orbit · Habits today">
+        <receiver android:name=".widgets.H1WidgetProvider" android:exported="true" android:label="Ritual · Today">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -175,7 +175,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_h1_info" />
         </receiver>
-        <receiver android:name=".widgets.H2WidgetProvider" android:exported="true" android:label="Orbit · Habit progress">
+        <receiver android:name=".widgets.H2WidgetProvider" android:exported="true" android:label="Ritual · Progress">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -184,7 +184,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_h2_info" />
         </receiver>
-        <receiver android:name=".widgets.H4WidgetProvider" android:exported="true" android:label="Orbit · Habit week">
+        <receiver android:name=".widgets.H4WidgetProvider" android:exported="true" android:label="Ritual · Week">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -193,7 +193,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_h4_info" />
         </receiver>
-        <receiver android:name=".widgets.H5WidgetProvider" android:exported="true" android:label="Orbit · Habit focus">
+        <receiver android:name=".widgets.H5WidgetProvider" android:exported="true" android:label="Ritual · Focus">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -202,57 +202,57 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_h5_info" />
         </receiver>
-        <receiver android:name=".widgets.G2WidgetProvider" android:exported="true" android:label="Orbit · Recent memories">
+        <receiver android:name=".widgets.G2WidgetProvider" android:exported="true" android:label="Atlas · Recent memories">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_g2_info" />
         </receiver>
-        <receiver android:name=".widgets.G3WidgetProvider" android:exported="true" android:label="Orbit · Travel stats">
+        <receiver android:name=".widgets.G3WidgetProvider" android:exported="true" android:label="Atlas · Travel stats">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_g3_info" />
         </receiver>
-        <receiver android:name=".widgets.Pc1WidgetProvider" android:exported="true" android:label="Orbit · Recent Polaroid">
+        <receiver android:name=".widgets.Pc1WidgetProvider" android:exported="true" android:label="Snaps · Recent shot">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pc1_info" />
         </receiver>
-        <receiver android:name=".widgets.Pc3WidgetProvider" android:exported="true" android:label="Orbit · Favourite Polaroid">
+        <receiver android:name=".widgets.Pc3WidgetProvider" android:exported="true" android:label="Snaps · Favourite">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_widget_pc3_info" />
         </receiver>
         <activity android:name=".widgets.OrbitWidgetConfigActivity" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar" />
-        <receiver android:name=".timer.T1WidgetProvider" android:exported="true" android:label="Orbit Timer · Dashboard">
+        <receiver android:name=".timer.T1WidgetProvider" android:exported="true" android:label="Tempo · Dashboard">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_timer_widget_t1_info" />
         </receiver>
-        <receiver android:name=".timer.T2WidgetProvider" android:exported="true" android:label="Orbit Timer · Quick launch">
+        <receiver android:name=".timer.T2WidgetProvider" android:exported="true" android:label="Tempo · Quick launch">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_timer_widget_t2_info" />
         </receiver>
-        <receiver android:name=".timer.T3WidgetProvider" android:exported="true" android:label="Orbit Timer · Single timer">
+        <receiver android:name=".timer.T3WidgetProvider" android:exported="true" android:label="Tempo · Single timer">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_timer_widget_t3_info" />
         </receiver>
-        <receiver android:name=".timer.T4WidgetProvider" android:exported="true" android:label="Orbit Timer · Queue">
+        <receiver android:name=".timer.T4WidgetProvider" android:exported="true" android:label="Tempo · Queue">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/orbit_timer_widget_t4_info" />
         </receiver>
         <activity android:name=".timer.OrbitTimerWidgetConfigActivity" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar" />
-        <receiver android:name=".wallet.W1WidgetProvider" android:exported="true" android:label="Orbit Wallet · Snapshot">
+        <receiver android:name=".wallet.W1WidgetProvider" android:exported="true" android:label="Tally · Snapshot">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -263,7 +263,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wallet_widget_info" />
         </receiver>
-        <receiver android:name=".wallet.W2WidgetProvider" android:exported="true" android:label="Orbit Wallet · Quick expense">
+        <receiver android:name=".wallet.W2WidgetProvider" android:exported="true" android:label="Tally · Quick expense">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -274,7 +274,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wallet_widget_info" />
         </receiver>
-        <receiver android:name=".wallet.W3WidgetProvider" android:exported="true" android:label="Orbit Wallet · Shared ledger">
+        <receiver android:name=".wallet.W3WidgetProvider" android:exported="true" android:label="Tally · Shared ledger">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -285,7 +285,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wallet_widget_info" />
         </receiver>
-        <receiver android:name=".wallet.W4WidgetProvider" android:exported="true" android:label="Orbit Wallet · Budget monitor">
+        <receiver android:name=".wallet.W4WidgetProvider" android:exported="true" android:label="Tally · Budget monitor">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
@@ -296,7 +296,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wallet_widget_info" />
         </receiver>
-        <receiver android:name=".wallet.W5WidgetProvider" android:exported="true" android:label="Orbit Wallet · Open tabs">
+        <receiver android:name=".wallet.W5WidgetProvider" android:exported="true" android:label="Tally · Open tabs">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />

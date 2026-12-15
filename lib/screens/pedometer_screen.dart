@@ -154,7 +154,7 @@ class _PedometerScreenState extends State<PedometerScreen>
       final proceed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Set up Pedometer'),
+          title: const Text('Set up Stride'),
           content: const Text(
             'Allow motion access for live steps, Health Connect for daily '
             'steps and distance, and Usage Access for all-app screen time. '
@@ -572,7 +572,7 @@ class _PedometerScreenState extends State<PedometerScreen>
     if (error is PlatformException && error.message != null) {
       return error.message!;
     }
-    return 'Pedometer operation failed. Please try again.';
+    return 'Stride operation failed. Please try again.';
   }
 
   String _formatDistance(double meters) => meters >= 1000
@@ -673,7 +673,7 @@ class _PedometerScreenState extends State<PedometerScreen>
               'Screen time is an Android estimate of app foreground use. '
               'Distance is estimated unless Health Connect provides a walking '
               'distance total. Without Health Connect, live steps begin at '
-              'the first sensor reading while Pedometer is open.',
+              'the first sensor reading while Stride is open.',
               style: TextStyle(
                 color: AppTheme.muted,
                 fontSize: 12,

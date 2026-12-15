@@ -113,22 +113,22 @@ class _NotificationsSection extends StatelessWidget {
       children: [
         _NotificationLine(
           icon: Icons.calendar_month_rounded,
-          title: 'Day Planner',
+          title: 'Daybook',
           detail: 'Daily planning reminders from the planner settings.',
         ),
         _NotificationLine(
           icon: Icons.track_changes_rounded,
-          title: 'Orbit Pulse',
+          title: 'Ritual',
           detail: 'Habit check-in reminders and streak nudges.',
         ),
         _NotificationLine(
           icon: Icons.favorite_rounded,
-          title: 'Period Tracker',
+          title: 'Bloom',
           detail: 'Cycle and daily-log reminders stay on this device.',
         ),
         _NotificationLine(
           icon: Icons.timer_rounded,
-          title: 'Orbit Timer',
+          title: 'Tempo',
           detail: 'Exact alarms for timer completion and queued sessions.',
         ),
         SizedBox(height: 8),
@@ -226,7 +226,7 @@ class _BackgroundSection extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         const Text(
-          'Pedometer values are read through Health Connect. Timers use exact '
+          'Stride values are read through Health Connect. Timers use exact '
           'alarms and boot receivers. Reminders use Android local '
           'notifications. Widgets are refreshed by the launcher and by explicit '
           'app actions. None of these rely on a permanently running service.',

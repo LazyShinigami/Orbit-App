@@ -83,7 +83,7 @@ class _PolaroidCollectionScreenState extends State<PolaroidCollectionScreen> {
     return Scaffold(
       backgroundColor: AppTheme.canvas,
       appBar: AppBar(
-        title: const Text('POLAROID COLLECTION'),
+        title: const Text('SNAPS'),
         backgroundColor: Colors.transparent,
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -170,7 +170,7 @@ class _CollectionHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  count == 1 ? '1 Polaroid saved' : '$count Polaroids saved',
+                  count == 1 ? '1 snap saved' : '$count snaps saved',
                   style: const TextStyle(
                     color: AppTheme.ink,
                     fontSize: 16,
@@ -404,7 +404,7 @@ class _EmptyCollection extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              'NO POLAROIDS YET',
+              'NO SNAPS YET',
               style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 13,
@@ -414,7 +414,7 @@ class _EmptyCollection extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             const Text(
-              'A Polaroid you save from the editor is kept here as a '
+              'A snap you save from the editor is kept here as a '
               'private collection, separate from your phone gallery.',
               textAlign: TextAlign.center,
               style: TextStyle(color: AppTheme.muted, height: 1.5),
@@ -423,7 +423,7 @@ class _EmptyCollection extends StatelessWidget {
             FilledButton.icon(
               onPressed: onCapture,
               icon: const Icon(Icons.photo_camera_back_rounded, size: 18),
-              label: const Text('TAKE A POLAROID'),
+              label: const Text('TAKE A SNAP'),
             ),
           ],
         ),

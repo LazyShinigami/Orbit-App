@@ -8,14 +8,14 @@ import com.orbitvault.app.R
 
 /** The Orbit service that owns a widget's data. */
 enum class OrbitWidgetService(val key: String, val displayName: String, val accent: Int) {
-    PASSWORD("password", "Password Vault", 0xFFAA96FF.toInt()),
-    PEDOMETER("pedometer", "Pedometer", 0xFF4FC3F7.toInt()),
-    NOTES("notes", "Notes", 0xFFF2B24C.toInt()),
-    PLANNER("planner", "Day Planner", 0xFF6C9BFF.toInt()),
-    PERIOD("period", "Period Tracker", 0xFFD98A9E.toInt()),
-    HABITS("habits", "Orbit Pulse", 0xFF8FCB9B.toInt()),
-    GEO("geo", "Geo-Scrapbook", 0xFF5FC7C1.toInt()),
-    POLAROID("polaroid", "Polaroid Camera", 0xFFF2D9A6.toInt()),
+    PASSWORD("password", "Vault", 0xFFAA96FF.toInt()),
+    PEDOMETER("pedometer", "Stride", 0xFF4FC3F7.toInt()),
+    NOTES("notes", "Scribble", 0xFFF2B24C.toInt()),
+    PLANNER("planner", "Daybook", 0xFF6C9BFF.toInt()),
+    PERIOD("period", "Bloom", 0xFFD98A9E.toInt()),
+    HABITS("habits", "Ritual", 0xFF8FCB9B.toInt()),
+    GEO("geo", "Atlas", 0xFF5FC7C1.toInt()),
+    POLAROID("polaroid", "Snaps", 0xFFF2D9A6.toInt()),
 }
 
 /** Layout templates shared by the 22 approved widgets. */
@@ -67,7 +67,7 @@ enum class OrbitWidgetKind(
     PD1(
         key = "pd1",
         service = OrbitWidgetService.PEDOMETER,
-        label = "Pedometer · Live steps",
+        label = "Stride · Live steps",
         initialLayout = R.layout.orbit_widget_pedometer_live,
         previewLayout = R.layout.orbit_widget_pedometer_live,
         minWidth = 110,
@@ -80,7 +80,7 @@ enum class OrbitWidgetKind(
     PD2(
         key = "pd2",
         service = OrbitWidgetService.PEDOMETER,
-        label = "Pedometer · Daily progress",
+        label = "Stride · Daily progress",
         initialLayout = R.layout.orbit_widget_ring_metric,
         previewLayout = R.layout.orbit_widget_ring_metric,
         minWidth = 110,
@@ -93,7 +93,7 @@ enum class OrbitWidgetKind(
     PD5(
         key = "pd5",
         service = OrbitWidgetService.PEDOMETER,
-        label = "Pedometer · Weekly steps",
+        label = "Stride · Weekly steps",
         initialLayout = R.layout.orbit_widget_week_chart,
         previewLayout = R.layout.orbit_widget_week_chart,
         minWidth = 180,
@@ -106,7 +106,7 @@ enum class OrbitWidgetKind(
     PD4(
         key = "pd4",
         service = OrbitWidgetService.PEDOMETER,
-        label = "Pedometer · Walk session",
+        label = "Stride · Walk session",
         initialLayout = R.layout.orbit_widget_pedometer_live,
         previewLayout = R.layout.orbit_widget_pedometer_live,
         minWidth = 110,
@@ -120,7 +120,7 @@ enum class OrbitWidgetKind(
     N1(
         key = "n1",
         service = OrbitWidgetService.NOTES,
-        label = "Notes · Pinned note",
+        label = "Scribble · Pinned note",
         initialLayout = R.layout.orbit_widget_note,
         previewLayout = R.layout.orbit_widget_note,
         minWidth = 110,
@@ -133,7 +133,7 @@ enum class OrbitWidgetKind(
     N2(
         key = "n2",
         service = OrbitWidgetService.NOTES,
-        label = "Notes · Recent notes",
+        label = "Scribble · Recent notes",
         initialLayout = R.layout.orbit_widget_notes_list,
         previewLayout = R.layout.orbit_widget_notes_list,
         minWidth = 110,
@@ -146,7 +146,7 @@ enum class OrbitWidgetKind(
     N3(
         key = "n3",
         service = OrbitWidgetService.NOTES,
-        label = "Notes · Quick capture",
+        label = "Scribble · Quick capture",
         initialLayout = R.layout.orbit_widget_note,
         previewLayout = R.layout.orbit_widget_note,
         minWidth = 110,
@@ -160,7 +160,7 @@ enum class OrbitWidgetKind(
     D1(
         key = "d1",
         service = OrbitWidgetService.PLANNER,
-        label = "Day Planner · Today",
+        label = "Daybook · Today",
         initialLayout = R.layout.orbit_widget_service_list,
         previewLayout = R.layout.orbit_widget_service_list,
         minWidth = 110,
@@ -173,7 +173,7 @@ enum class OrbitWidgetKind(
     D2(
         key = "d2",
         service = OrbitWidgetService.PLANNER,
-        label = "Day Planner · Focus",
+        label = "Daybook · Focus",
         initialLayout = R.layout.orbit_widget_planner_focus,
         previewLayout = R.layout.orbit_widget_planner_focus,
         minWidth = 110,
@@ -186,7 +186,7 @@ enum class OrbitWidgetKind(
     D5(
         key = "d5",
         service = OrbitWidgetService.PLANNER,
-        label = "Day Planner · Week",
+        label = "Daybook · Week",
         initialLayout = R.layout.orbit_widget_week_chart,
         previewLayout = R.layout.orbit_widget_week_chart,
         minWidth = 180,
@@ -200,7 +200,7 @@ enum class OrbitWidgetKind(
     PT1(
         key = "pt1",
         service = OrbitWidgetService.PERIOD,
-        label = "Period · Cycle status",
+        label = "Bloom · Cycle status",
         initialLayout = R.layout.orbit_widget_period,
         previewLayout = R.layout.orbit_widget_period,
         minWidth = 110,
@@ -213,7 +213,7 @@ enum class OrbitWidgetKind(
     PT2(
         key = "pt2",
         service = OrbitWidgetService.PERIOD,
-        label = "Period · Prediction",
+        label = "Bloom · Prediction",
         initialLayout = R.layout.orbit_widget_period,
         previewLayout = R.layout.orbit_widget_period,
         minWidth = 110,
@@ -226,7 +226,7 @@ enum class OrbitWidgetKind(
     PT3(
         key = "pt3",
         service = OrbitWidgetService.PERIOD,
-        label = "Period · Quick log",
+        label = "Bloom · Quick log",
         initialLayout = R.layout.orbit_widget_service_list,
         previewLayout = R.layout.orbit_widget_service_list,
         minWidth = 110,
@@ -240,7 +240,7 @@ enum class OrbitWidgetKind(
     H1(
         key = "h1",
         service = OrbitWidgetService.HABITS,
-        label = "Habits · Today",
+        label = "Ritual · Today",
         initialLayout = R.layout.orbit_widget_service_list,
         previewLayout = R.layout.orbit_widget_service_list,
         minWidth = 110,
@@ -253,7 +253,7 @@ enum class OrbitWidgetKind(
     H2(
         key = "h2",
         service = OrbitWidgetService.HABITS,
-        label = "Habits · Progress",
+        label = "Ritual · Progress",
         initialLayout = R.layout.orbit_widget_ring_metric,
         previewLayout = R.layout.orbit_widget_ring_metric,
         minWidth = 110,
@@ -266,7 +266,7 @@ enum class OrbitWidgetKind(
     H4(
         key = "h4",
         service = OrbitWidgetService.HABITS,
-        label = "Habits · Week",
+        label = "Ritual · Week",
         initialLayout = R.layout.orbit_widget_week_chart,
         previewLayout = R.layout.orbit_widget_week_chart,
         minWidth = 180,
@@ -279,7 +279,7 @@ enum class OrbitWidgetKind(
     H5(
         key = "h5",
         service = OrbitWidgetService.HABITS,
-        label = "Habits · Focus",
+        label = "Ritual · Focus",
         initialLayout = R.layout.orbit_widget_ring_metric,
         previewLayout = R.layout.orbit_widget_ring_metric,
         minWidth = 110,
@@ -293,7 +293,7 @@ enum class OrbitWidgetKind(
     G2(
         key = "g2",
         service = OrbitWidgetService.GEO,
-        label = "Geo · Recent memories",
+        label = "Atlas · Recent memories",
         initialLayout = R.layout.orbit_widget_geo,
         previewLayout = R.layout.orbit_widget_geo,
         minWidth = 110,
@@ -306,7 +306,7 @@ enum class OrbitWidgetKind(
     G3(
         key = "g3",
         service = OrbitWidgetService.GEO,
-        label = "Geo · Travel stats",
+        label = "Atlas · Travel stats",
         initialLayout = R.layout.orbit_widget_geo_stats,
         previewLayout = R.layout.orbit_widget_geo_stats,
         minWidth = 110,
@@ -320,7 +320,7 @@ enum class OrbitWidgetKind(
     PC1(
         key = "pc1",
         service = OrbitWidgetService.POLAROID,
-        label = "Polaroid · Recent shot",
+        label = "Snaps · Recent shot",
         initialLayout = R.layout.orbit_widget_photo,
         previewLayout = R.layout.orbit_widget_photo,
         minWidth = 110,
@@ -328,12 +328,12 @@ enum class OrbitWidgetKind(
         minResizeWidth = 110,
         minResizeHeight = 110,
         template = OrbitWidgetTemplate.PHOTO,
-        description = "Your latest Polaroid on the home screen.",
+        description = "Your latest snap on the home screen.",
     ),
     PC3(
         key = "pc3",
         service = OrbitWidgetService.POLAROID,
-        label = "Polaroid · Favourite",
+        label = "Snaps · Favourite",
         initialLayout = R.layout.orbit_widget_photo,
         previewLayout = R.layout.orbit_widget_photo,
         minWidth = 110,

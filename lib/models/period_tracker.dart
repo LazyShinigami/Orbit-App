@@ -543,7 +543,7 @@ class PeriodRestoreSummary {
 
   String get message {
     if (total == 0 && !settingsRestored) {
-      return 'No newer Period Tracker records were found.';
+      return 'No newer Bloom records were found.';
     }
     final parts = <String>[];
     if (cyclesAdded + cyclesUpdated > 0) {

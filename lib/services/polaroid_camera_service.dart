@@ -278,7 +278,7 @@ class PolaroidCameraService {
     rendered.dispose();
 
     if (bytes == null) {
-      throw const PolaroidException('This Polaroid could not be saved.');
+      throw const PolaroidException('This snap could not be saved.');
     }
 
     final output = img.Image.fromBytes(
@@ -357,10 +357,10 @@ class PolaroidCameraService {
       case GalExceptionType.permissionDenied:
         return 'Gallery access was denied. Allow it in your phone settings and try again.';
       case GalExceptionType.notEnoughSpace:
-        return 'There is not enough space to save this Polaroid.';
+        return 'There is not enough space to save this snap.';
       case GalExceptionType.notSupportedFormat:
       case GalExceptionType.unexpected:
-        return 'This Polaroid could not be saved to your gallery.';
+        return 'This snap could not be saved to your gallery.';
     }
   }
 
