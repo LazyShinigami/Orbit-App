@@ -1,7 +1,7 @@
 name: orbit_vault
 description: Orbit utility app with a password vault and pedometer.
 publish_to: none
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.12.0

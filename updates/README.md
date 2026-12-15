@@ -18,11 +18,10 @@ A build can override it without code changes:
 flutter build apk --release --dart-define=ORBIT_UPDATE_MANIFEST_URL=https://example.com/updates/manifest.json
 ```
 
-The committed `manifest.json` currently describes the first `1.0.0` build. Its
-`sha256` is a bootstrap placeholder because the installed build is already
-`versionCode 1`, so no download is attempted until a newer version is
-published. `tool/prepare_release.ps1` replaces it with the real checksum of the
-next release.
+The committed `manifest.json` describes the published `1.0.1` build (`versionCode 2`).
+Its `sha256` is the real checksum of `orbit-vault-1.0.1.apk`; the app only
+downloads an APK when the manifest `versionCode` is greater than the installed
+build.
 
 ## Publishing a release
 

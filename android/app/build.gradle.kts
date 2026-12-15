@@ -37,7 +37,9 @@ android {
             signingConfig = signingConfigs.getByName("localDebug")
         }
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            // The installed test builds use the project keystore, so releases
+            // must use the same key or Android rejects the upgrade.
+            signingConfig = signingConfigs.getByName("localDebug")
         }
     }
 }
